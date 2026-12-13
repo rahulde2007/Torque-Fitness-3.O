@@ -1948,8 +1948,8 @@ section[id] {
 }
 
 .gallery {
-  background-color: var(--color-white);
-  color: var(--color-text-primary);
+  background-color: var(--color-navy-deep);
+  color: var(--color-text-inverse);
   padding-block: clamp(4.5rem, 7.5vw, 7rem);
   overflow-x: clip;
 }
@@ -1970,10 +1970,14 @@ section[id] {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 5vw, 4.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 0.94;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  color: var(--color-navy-primary);
+  color: var(--color-white);
+}
+
+.gallery-headline-accent {
+  color: var(--color-orange-primary);
 }
 
 .gallery-header-right {
@@ -1986,7 +1990,7 @@ section[id] {
 .gallery-intro {
   font-size: var(--text-body);
   line-height: 1.7;
-  color: var(--color-text-muted);
+  color: var(--color-text-inverse-muted);
   max-width: 48ch;
 }
 
