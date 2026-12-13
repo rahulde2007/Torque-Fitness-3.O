@@ -3487,7 +3487,9 @@ section[id] {
 
 .footer-map-frame {
   width: 100%;
+  max-width: 340px;
   height: 220px;
+  margin-inline: auto;
   background-color: var(--color-navy-primary);
   border: var(--border-thin) solid var(--color-border-dark-strong);
   border-top: 2px solid var(--color-orange-primary);
