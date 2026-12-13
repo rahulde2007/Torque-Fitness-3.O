@@ -3191,13 +3191,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.3rem;
-}
-
-.site-footer .wordmark-frame {
-  width: 30px;
-  height: 30px;
-  padding: 1px;
+  gap: 0.4rem;
 }
 
 .footer-brand-name {
