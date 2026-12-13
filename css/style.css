@@ -3185,6 +3185,21 @@ section[id] {
   color: #b42318;
 }
 
+.contact-trial-note {
+  margin: 0.75rem 0 0;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-inverse-muted);
+}
+
+.contact-trial-highlight {
+  color: var(--color-orange-primary);
+  font-weight: 600;
+}
+
 @media (min-width: 768px) {
   .contact-split-layout {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -3194,7 +3209,8 @@ section[id] {
 
   .contact-form-col {
     display: flex;
-    justify-content: flex-end;
+    flex-direction: column;
+    align-items: flex-end;
   }
 }
 
@@ -3202,6 +3218,10 @@ section[id] {
   .contact-split-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
     gap: clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
+  .contact-trial-note {
+    white-space: nowrap;
   }
 }
 
