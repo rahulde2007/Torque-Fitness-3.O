@@ -201,7 +201,7 @@
     {
       id: '03',
       title: 'Personal Training',
-      src: '../assets/Photo%209.jpg',
+      src: '../assets/Photo%206.jpg',
       alt: 'Viva Fitness strength station inside TORQUE FITNESS 3.0',
       width: 960,
       height: 1280,
@@ -210,7 +210,7 @@
     {
       id: '04',
       title: 'Strength & Conditioning',
-      src: '../assets/Photo%202.webp',
+      src: '../assets/Photo%202.png',
       alt: 'Strength and functional training floor at TORQUE FITNESS 3.0',
       width: 1360,
       height: 1020,
