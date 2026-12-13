@@ -302,4 +302,144 @@
     renderSlide();
     startAutoplay();
   }
+
+  /* ========================================================================
+     4. CLIENT TESTIMONIALS HORIZONTAL SCROLL & CONTROLS
+     ======================================================================== */
+  const testimonialsCarousel = document.getElementById('testimonials-carousel');
+  const testimonialsTrack = document.getElementById('testimonials-track');
+  const testimonialsPrev = document.getElementById('testimonials-prev');
+  const testimonialsNext = document.getElementById('testimonials-next');
+  const testimonialsDots = document.getElementById('testimonials-dots');
+
+  if (
+    testimonialsCarousel &&
+    testimonialsTrack &&
+    testimonialsPrev &&
+    testimonialsNext &&
+    testimonialsDots
+  ) {
+    const testimonialCards = Array.from(testimonialsTrack.querySelectorAll('.testimonial-card'));
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeIndex = 0;
+    let lastMaxIndex = -1;
+    let scrollRaf = null;
+
+    const getVisibleCount = () => {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    };
+
+    const getMaxIndex = () => Math.max(0, testimonialCards.length - getVisibleCount());
+
+    const updateButtons = (maxIndex) => {
+      testimonialsPrev.disabled = activeIndex <= 0;
+      testimonialsNext.disabled = activeIndex >= maxIndex;
+    };
+
+    const updateDots = () => {
+      const dots = testimonialsDots.querySelectorAll('.testimonials-dot');
+      dots.forEach((dot, idx) => {
+        const active = idx === activeIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    const buildDots = () => {
+      const maxIndex = getMaxIndex();
+      if (maxIndex === lastMaxIndex) {
+        updateDots();
+        updateButtons(maxIndex);
+        return;
+      }
+
+      lastMaxIndex = maxIndex;
+      testimonialsDots.innerHTML = '';
+
+      for (let i = 0; i <= maxIndex; i += 1) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = i === activeIndex ? 'testimonials-dot is-active' : 'testimonials-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(i === activeIndex));
+        dot.setAttribute('aria-label', `Show testimonials starting at ${i + 1}`);
+        dot.addEventListener('click', () => scrollToCard(i));
+        testimonialsDots.appendChild(dot);
+      }
+
+      updateButtons(maxIndex);
+    };
+
+    const scrollToCard = (targetIndex) => {
+      const maxIndex = getMaxIndex();
+      activeIndex = Math.max(0, Math.min(targetIndex, maxIndex));
+      const targetCard = testimonialCards[activeIndex];
+      if (!targetCard) return;
+
+      testimonialsTrack.scrollTo({
+        left: targetCard.offsetLeft,
+        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+      });
+
+      updateDots();
+      updateButtons(maxIndex);
+    };
+
+    const syncFromScroll = () => {
+      const maxIndex = getMaxIndex();
+      const currentScroll = testimonialsTrack.scrollLeft;
+      let nearest = 0;
+      let smallestDiff = Infinity;
+
+      for (let i = 0; i <= maxIndex; i += 1) {
+        const diff = Math.abs(testimonialCards[i].offsetLeft - currentScroll);
+        if (diff < smallestDiff) {
+          smallestDiff = diff;
+          nearest = i;
+        }
+      }
+
+      if (nearest !== activeIndex) {
+        activeIndex = nearest;
+        updateDots();
+        updateButtons(maxIndex);
+      }
+    };
+
+    testimonialsPrev.addEventListener('click', () => scrollToCard(activeIndex - 1));
+    testimonialsNext.addEventListener('click', () => scrollToCard(activeIndex + 1));
+
+    testimonialsTrack.addEventListener(
+      'scroll',
+      () => {
+        if (scrollRaf !== null) {
+          window.cancelAnimationFrame(scrollRaf);
+        }
+        scrollRaf = window.requestAnimationFrame(syncFromScroll);
+      },
+      { passive: true }
+    );
+
+    testimonialsCarousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollToCard(activeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollToCard(activeIndex + 1);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const maxIndex = getMaxIndex();
+      if (activeIndex > maxIndex) {
+        activeIndex = maxIndex;
+      }
+      buildDots();
+    });
+
+    buildDots();
+  }
 })();
