@@ -3274,12 +3274,20 @@ section[id] {
   max-width: 36ch;
 }
 
+.footer-connect {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.35rem;
+  margin-top: 0.35rem;
+}
+
 .wrapper {
   display: inline-flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   list-style: none;
-  margin: 0.15rem auto 0;
+  margin: 0 0 0 -4px;
   padding: 0;
 }
 
