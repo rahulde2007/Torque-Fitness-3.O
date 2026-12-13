@@ -3220,8 +3220,10 @@ section[id] {
 
 .wrapper {
   display: inline-flex;
+  justify-content: center;
+  align-items: center;
   list-style: none;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) auto 0;
   padding: 0;
 }
 
