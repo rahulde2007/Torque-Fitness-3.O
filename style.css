@@ -1420,28 +1420,6 @@ section[id] {
   overflow-x: clip;
 }
 
-.about::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: min(140px, 28vw);
-  height: 3px;
-  background-color: var(--color-orange-primary);
-  pointer-events: none;
-}
-
-.about::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: min(140px, 28vw);
-  width: min(72px, 14vw);
-  height: 3px;
-  background-color: var(--color-navy-primary);
-  pointer-events: none;
-}
-
 .about-welcome {
   display: flex;
   flex-direction: column;
