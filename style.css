@@ -1835,6 +1835,66 @@ section[id] {
   max-width: 38ch;
 }
 
+@media (max-width: 639px) {
+  .about-pillars--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+  }
+
+  .about-pillar-item {
+    min-width: 0;
+    padding: 0.7rem 0.65rem;
+    background-color: rgba(11, 27, 53, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 2px solid var(--color-orange-primary);
+    border-radius: var(--radius-sm);
+    gap: 0.3rem;
+  }
+
+  .about-pillar-index {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .about-pillar-title {
+    font-size: clamp(0.92rem, 3.2vw, 1.05rem);
+    line-height: 1.12;
+    overflow-wrap: break-word;
+  }
+
+  .about-pillar-text {
+    font-size: 0.72rem;
+    line-height: 1.42;
+    overflow-wrap: break-word;
+  }
+
+  .about-closing {
+    margin-top: 0.85rem;
+    padding: 0.85rem 0.9rem;
+    background-color: rgba(11, 27, 53, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 3px solid var(--color-orange-primary);
+    border-radius: var(--radius-sm);
+  }
+
+  .about-closing-heading {
+    font-size: clamp(1.1rem, 4.2vw, 1.3rem);
+    line-height: 1.15;
+  }
+
+  .about-closing-copy {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .about-closing-tagline {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+  }
+}
+
 @media (min-width: 1024px) {
   .about-header-grid {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
