@@ -3446,41 +3446,6 @@ section[id] {
   transform: translateX(3px);
 }
 
-.footer-contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.footer-address {
-  font-style: normal;
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: var(--color-text-inverse-muted);
-  max-width: 30ch;
-}
-
-.footer-contact-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.footer-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-white);
-  word-break: break-word;
-  transition: color var(--transition-fast);
-}
-
-.footer-contact-link:hover {
-  color: var(--color-orange-accent);
-}
-
 .footer-action-row {
   display: flex;
   flex-wrap: wrap;
