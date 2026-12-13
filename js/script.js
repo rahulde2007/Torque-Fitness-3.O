@@ -267,66 +267,35 @@
   }
 
   /* ========================================================================
-     3. GALLERY SLIDER, KEYBOARD & AUTOPLAY
+     3. GALLERY FIVE-IMAGE LAYERED CAROUSEL & SLIDESHOW CONTROLS
      ======================================================================== */
-  const GALLERY_META = [
-    { label: 'Free Weights & Dumbbell Rack', zone: 'Strength Zone' },
-    { label: 'Main Air-Conditioned Training Floor', zone: 'Training Floor' },
-    { label: 'Viva Fitness Cardio Line', zone: 'Cardio Zone' },
-    { label: 'Viva Fitness Q5 Treadmills', zone: 'Cardio Zone' },
-    { label: 'Indoor Spin & Conditioning Bikes', zone: 'Cardio Zone' },
-    { label: 'Viva Fitness Assisted Dip & Chin Station', zone: 'Strength Zone' },
-    { label: 'Preacher Curl & Arm Station', zone: 'Strength Zone' },
-    { label: 'Upper-Body Strength Machines', zone: 'Strength Zone' },
-    { label: 'Plate-Loaded Leg Press Station', zone: 'Lower Body' },
-    { label: 'Dedicated Strength & Cable Area', zone: 'Strength Zone' },
-    { label: 'Viva Fitness Leg Extension Station', zone: 'Lower Body' },
-  ];
-
   const gallerySection = document.getElementById('facilities');
-  const galleryTrack = document.getElementById('gallery-track');
   const galleryStage = document.getElementById('gallery-stage');
-  const galleryArrowGroup = document.getElementById('gallery-arrow-group');
-  const prevButton = document.getElementById('gallery-prev');
-  const nextButton = document.getElementById('gallery-next');
-  const counterCurrent = document.getElementById('gallery-counter-current');
-  const slideLabel = document.getElementById('gallery-slide-label');
-  const slideTag = document.getElementById('gallery-slide-tag');
+  const galleryTrack = document.getElementById('gallery-track');
+  const playToggleBtn = document.getElementById('gallery-play-toggle');
+  const iconPause = document.getElementById('gallery-icon-pause');
+  const iconPlay = document.getElementById('gallery-icon-play');
   const paginationContainer = document.getElementById('gallery-pagination');
 
   if (
     gallerySection &&
-    galleryTrack &&
     galleryStage &&
-    prevButton &&
-    nextButton &&
-    counterCurrent &&
-    slideLabel &&
-    slideTag &&
+    galleryTrack &&
+    playToggleBtn &&
+    iconPause &&
+    iconPlay &&
     paginationContainer
   ) {
     const slides = Array.from(galleryTrack.querySelectorAll('.gallery-slide'));
     const totalSlides = slides.length;
-    const AUTOPLAY_INTERVAL_MS = 5000;
+    const AUTOPLAY_INTERVAL_MS = 4000;
+    const MIN_SWIPE_DISTANCE = 50;
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    let activeIndex = 0;
-    let isPointerOver = false;
-    let isFocusWithin = false;
+    let currentIndex = 0;
+    let isPlaying = !reducedMotionQuery.matches;
     let autoplayTimer = null;
-
-    // Build pagination indicators
-    const dots = GALLERY_META.map((meta, index) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-selected', String(index === 0));
-      dot.setAttribute('aria-label', `View slide ${index + 1} of ${totalSlides}: ${meta.label}`);
-      dot.className = index === 0 ? 'gallery-dot is-active' : 'gallery-dot';
-      dot.addEventListener('click', () => goToSlide(index));
-      paginationContainer.appendChild(dot);
-      return dot;
-    });
+    let suppressNextClick = false;
 
     const stopAutoplay = () => {
       if (autoplayTimer !== null) {
@@ -337,94 +306,219 @@
 
     const startAutoplay = () => {
       stopAutoplay();
-      if (isPointerOver || isFocusWithin || reducedMotionQuery.matches) return;
+      if (!isPlaying || totalSlides <= 1 || reducedMotionQuery.matches) return;
       autoplayTimer = window.setInterval(() => {
-        goToSlide((activeIndex + 1) % totalSlides);
+        currentIndex = (currentIndex + 1) % totalSlides;
+        renderGallery();
       }, AUTOPLAY_INTERVAL_MS);
     };
 
-    const renderSlide = () => {
-      galleryTrack.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
-      counterCurrent.textContent = String(activeIndex + 1).padStart(2, '0');
+    const updatePlayButton = () => {
+      iconPause.hidden = !isPlaying;
+      iconPlay.hidden = isPlaying;
+      playToggleBtn.setAttribute('aria-label', isPlaying ? 'Pause slideshow' : 'Play slideshow');
+    };
 
-      const meta = GALLERY_META[activeIndex];
-      if (meta) {
-        slideLabel.textContent = meta.label;
-        slideTag.textContent = meta.zone;
+    const renderIndicators = () => {
+      paginationContainer.innerHTML = '';
+      if (totalSlides === 0) return;
+
+      let start = 0;
+      let count = totalSlides;
+      if (totalSlides > 6) {
+        count = 6;
+        if (currentIndex < 3) {
+          start = 0;
+        } else if (currentIndex >= totalSlides - 3) {
+          start = totalSlides - 6;
+        } else {
+          start = currentIndex - 2;
+        }
       }
 
-      slides.forEach((slide, index) => {
-        slide.setAttribute('aria-hidden', String(index !== activeIndex));
-        const img = slide.querySelector('img');
-        if (img) {
-          const isNearby =
-            index === activeIndex ||
-            index === (activeIndex + 1) % totalSlides ||
-            index === (activeIndex - 1 + totalSlides) % totalSlides;
-          if (isNearby) {
+      for (let i = 0; i < count; i += 1) {
+        const idx = start + i;
+        const isActive = idx === currentIndex;
+
+        if (isActive) {
+          const trackBtn = document.createElement('button');
+          trackBtn.type = 'button';
+          trackBtn.className = 'gallery-indicator-track';
+          trackBtn.setAttribute('role', 'tab');
+          trackBtn.setAttribute('aria-selected', 'true');
+          trackBtn.setAttribute('aria-label', `Slide ${idx + 1} of ${totalSlides} (active)`);
+
+          const fill = document.createElement('span');
+          fill.className = `gallery-indicator-fill ${isPlaying ? 'is-animating' : 'is-paused'}`;
+          trackBtn.appendChild(fill);
+
+          trackBtn.addEventListener('click', () => goToSlide(idx));
+          paginationContainer.appendChild(trackBtn);
+        } else {
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = 'gallery-indicator-dot';
+          dotBtn.setAttribute('role', 'tab');
+          dotBtn.setAttribute('aria-selected', 'false');
+          dotBtn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+          dotBtn.addEventListener('click', () => goToSlide(idx));
+          paginationContainer.appendChild(dotBtn);
+        }
+      }
+    };
+
+    const renderGallery = () => {
+      slides.forEach((slide) => {
+        slide.dataset.pos = 'hidden';
+        slide.setAttribute('aria-hidden', 'true');
+      });
+
+      const offsets = [-2, -1, 0, 1, 2];
+      offsets.forEach((offset) => {
+        const idx = (currentIndex + offset + totalSlides) % totalSlides;
+        const slide = slides[idx];
+        if (slide) {
+          slide.dataset.pos = String(offset);
+          slide.setAttribute('aria-hidden', String(offset !== 0));
+          const img = slide.querySelector('img');
+          if (img && Math.abs(offset) <= 1) {
             img.loading = 'eager';
           }
         }
       });
 
-      dots.forEach((dot, index) => {
-        const isActive = index === activeIndex;
-        dot.classList.toggle('is-active', isActive);
-        dot.setAttribute('aria-selected', String(isActive));
-      });
+      renderIndicators();
     };
 
     const goToSlide = (nextIndex) => {
-      activeIndex = (nextIndex + totalSlides) % totalSlides;
-      renderSlide();
+      currentIndex = (nextIndex + totalSlides) % totalSlides;
+      renderGallery();
       startAutoplay();
     };
 
-    prevButton.addEventListener('click', () => goToSlide(activeIndex - 1));
-    nextButton.addEventListener('click', () => goToSlide(activeIndex + 1));
+    const nextPhoto = () => goToSlide(currentIndex + 1);
+    const prevPhoto = () => goToSlide(currentIndex - 1);
+
+    slides.forEach((slide) => {
+      slide.addEventListener('click', () => {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          return;
+        }
+        const pos = slide.dataset.pos;
+        if (pos === '-1') {
+          prevPhoto();
+        } else if (pos === '1') {
+          nextPhoto();
+        } else if (pos === '-2') {
+          prevPhoto();
+          window.setTimeout(prevPhoto, 150);
+        } else if (pos === '2') {
+          nextPhoto();
+          window.setTimeout(nextPhoto, 150);
+        }
+      });
+    });
+
+    playToggleBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      updatePlayButton();
+      renderGallery();
+      if (isPlaying) {
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    });
+
+    let isSwiping = false;
+    let swipeStartX = null;
+    let swipeEndX = null;
+
+    const finishSwipe = (fromMouse) => {
+      if (!isSwiping || swipeStartX === null || swipeEndX === null) {
+        isSwiping = false;
+        galleryStage.classList.remove('is-swiping');
+        swipeStartX = null;
+        swipeEndX = null;
+        return;
+      }
+
+      const distance = swipeStartX - swipeEndX;
+      if (fromMouse && Math.abs(distance) > 8) {
+        suppressNextClick = true;
+      }
+
+      if (distance > MIN_SWIPE_DISTANCE) {
+        nextPhoto();
+      } else if (distance < -MIN_SWIPE_DISTANCE) {
+        prevPhoto();
+      }
+
+      isSwiping = false;
+      galleryStage.classList.remove('is-swiping');
+      swipeStartX = null;
+      swipeEndX = null;
+    };
+
+    galleryStage.addEventListener(
+      'touchstart',
+      (event) => {
+        isSwiping = true;
+        swipeEndX = null;
+        swipeStartX = event.targetTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    galleryStage.addEventListener(
+      'touchmove',
+      (event) => {
+        if (!isSwiping || swipeStartX === null) return;
+        swipeEndX = event.targetTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    galleryStage.addEventListener('touchend', () => finishSwipe(false));
+    galleryStage.addEventListener('touchcancel', () => finishSwipe(false));
+
+    galleryStage.addEventListener('mousedown', (event) => {
+      isSwiping = true;
+      galleryStage.classList.add('is-swiping');
+      swipeEndX = null;
+      swipeStartX = event.clientX;
+    });
+
+    galleryStage.addEventListener('mousemove', (event) => {
+      if (!isSwiping || swipeStartX === null) return;
+      swipeEndX = event.clientX;
+    });
+
+    galleryStage.addEventListener('mouseup', () => finishSwipe(true));
+    galleryStage.addEventListener('mouseleave', () => finishSwipe(true));
 
     gallerySection.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        goToSlide(activeIndex - 1);
+        prevPhoto();
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        goToSlide(activeIndex + 1);
-      }
-    });
-
-    const bindHoverPause = (element) => {
-      if (!element) return;
-      element.addEventListener('mouseenter', () => {
-        isPointerOver = true;
-        stopAutoplay();
-      });
-      element.addEventListener('mouseleave', () => {
-        isPointerOver = false;
-        startAutoplay();
-      });
-    };
-
-    bindHoverPause(galleryStage);
-    bindHoverPause(galleryArrowGroup);
-
-    gallerySection.addEventListener('focusin', () => {
-      isFocusWithin = true;
-      stopAutoplay();
-    });
-
-    gallerySection.addEventListener('focusout', (event) => {
-      if (!gallerySection.contains(event.relatedTarget)) {
-        isFocusWithin = false;
-        startAutoplay();
+        nextPhoto();
       }
     });
 
     reducedMotionQuery.addEventListener('change', () => {
-      startAutoplay();
+      if (reducedMotionQuery.matches) {
+        isPlaying = false;
+        stopAutoplay();
+        updatePlayButton();
+        renderGallery();
+      }
     });
 
-    renderSlide();
+    updatePlayButton();
+    renderGallery();
     startAutoplay();
   }
 
