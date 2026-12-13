@@ -52,6 +52,131 @@
   }
 
   /* ========================================================================
+     1B. DESKTOP GLOWING TAB NAVIGATION
+     ======================================================================== */
+  const desktopNav = document.querySelector('.desktop-nav');
+  if (desktopNav) {
+    const navItems = Array.from(desktopNav.querySelectorAll('.nav-list li'));
+    const navLinks = Array.from(desktopNav.querySelectorAll('.nav-list li a'));
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeLi = navItems.find((item) => item.classList.contains('active')) || navItems[0] || null;
+    let scrollSyncRaf = null;
+
+    const inverseMousePosition = (element, event) => {
+      const rect = element.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      return {
+        x1: -(x - rect.width / 2) / 20,
+        y1: -(y - rect.height / 2) / 20,
+      };
+    };
+
+    const positionIndicator = (targetLi) => {
+      if (!targetLi) return;
+      const navRect = desktopNav.getBoundingClientRect();
+      if (navRect.width === 0) return;
+
+      const liRect = targetLi.getBoundingClientRect();
+      const offsetLeft = liRect.left - navRect.left;
+
+      desktopNav.style.setProperty('--after-bg-position', offsetLeft);
+      desktopNav.style.setProperty(
+        '--after-radial-bg-position',
+        liRect.left + liRect.width / 2 - navRect.left
+      );
+      desktopNav.style.setProperty('--after-bg-width', liRect.width);
+    };
+
+    const setActiveTab = (targetLi) => {
+      if (!targetLi) return;
+      navItems.forEach((item) => item.classList.remove('active'));
+      targetLi.classList.add('active');
+      activeLi = targetLi;
+      positionIndicator(targetLi);
+    };
+
+    const findItemByHash = (hash) => {
+      if (!hash) return null;
+      const matchLink = navLinks.find((link) => link.getAttribute('href') === hash);
+      return matchLink ? matchLink.closest('li') : null;
+    };
+
+    const syncActiveFromScroll = () => {
+      const scrollMarker = window.scrollY + 140;
+      let currentMatch = navItems[0] || null;
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const section = document.querySelector(href);
+        if (section && section.offsetTop <= scrollMarker) {
+          currentMatch = link.closest('li') || currentMatch;
+        }
+      });
+
+      if (currentMatch && currentMatch !== activeLi) {
+        setActiveTab(currentMatch);
+      }
+    };
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const targetLi = link.closest('li');
+        if (targetLi) {
+          setActiveTab(targetLi);
+        }
+      });
+
+      link.addEventListener('mousemove', (event) => {
+        if (reducedMotionQuery.matches) return;
+        const tilt = inverseMousePosition(link, event);
+        desktopNav.style.setProperty('--tilt-bg-y', tilt.x1 * 2);
+        desktopNav.style.setProperty('--tilt-bg-x', tilt.y1 * 2);
+      });
+
+      link.addEventListener('mouseleave', () => {
+        desktopNav.style.setProperty('--tilt-bg-y', 0);
+        desktopNav.style.setProperty('--tilt-bg-x', 0);
+      });
+    });
+
+    const initializeTabs = () => {
+      const hashItem = findItemByHash(window.location.hash);
+      if (hashItem) {
+        setActiveTab(hashItem);
+      } else {
+        syncActiveFromScroll();
+        if (activeLi) {
+          positionIndicator(activeLi);
+        }
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', initializeTabs);
+    window.addEventListener('hashchange', () => {
+      const hashItem = findItemByHash(window.location.hash);
+      if (hashItem) setActiveTab(hashItem);
+    });
+    window.addEventListener('resize', () => {
+      if (activeLi) positionIndicator(activeLi);
+    });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (scrollSyncRaf !== null) {
+          window.cancelAnimationFrame(scrollSyncRaf);
+        }
+        scrollSyncRaf = window.requestAnimationFrame(syncActiveFromScroll);
+      },
+      { passive: true }
+    );
+
+    initializeTabs();
+  }
+
+  /* ========================================================================
      2. SERVICES INTERACTIVE PREVIEW
      ======================================================================== */
   const SERVICES = [
