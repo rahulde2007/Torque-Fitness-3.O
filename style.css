@@ -336,8 +336,9 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  flex-shrink: 0;
+  flex-shrink: 1;
   min-width: 0;
+  max-width: calc(100% - 52px);
 }
 
 .brand-wordmark {
@@ -345,6 +346,7 @@ section[id] {
   flex-direction: column;
   justify-content: center;
   gap: 0.22rem;
+  min-width: 0;
   white-space: nowrap;
   line-height: 1;
 }
@@ -357,6 +359,7 @@ section[id] {
   line-height: 0.88;
   letter-spacing: 0.055em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--color-white);
   transform: skewX(-8deg);
   transform-origin: left center;
@@ -365,6 +368,7 @@ section[id] {
 
 .brand-wordmark-sub {
   display: inline-flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.38em;
   padding-left: 0.06em;
@@ -374,6 +378,7 @@ section[id] {
   line-height: 1;
   letter-spacing: 0.26em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.86);
 }
 
@@ -398,6 +403,12 @@ section[id] {
   flex-shrink: 0;
 }
 
+.wordmark-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .wordmark-image {
   display: block;
   width: 100%;
@@ -409,12 +420,34 @@ section[id] {
 
 @media (min-width: 640px) {
   .brand-lockup {
+    flex-shrink: 0;
+    max-width: none;
     gap: 0.85rem;
   }
 
   .wordmark-frame {
     width: 48px;
     height: 48px;
+  }
+}
+
+@media (max-width: 639px) {
+  .brand-lockup {
+    gap: 0.55rem;
+  }
+
+  .brand-wordmark {
+    gap: 0.18rem;
+  }
+
+  .brand-wordmark-main {
+    font-size: clamp(1.18rem, 4.5vw, 1.375rem);
+    letter-spacing: 0.045em;
+  }
+
+  .brand-wordmark-sub {
+    font-size: clamp(0.54rem, 2vw, 0.6rem);
+    letter-spacing: 0.18em;
   }
 }
 
@@ -429,12 +462,12 @@ section[id] {
   }
 
   .brand-wordmark-main {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
   }
 
   .brand-wordmark-sub {
-    font-size: 0.54rem;
-    letter-spacing: 0.16em;
+    font-size: 0.52rem;
+    letter-spacing: 0.14em;
   }
 }
 
