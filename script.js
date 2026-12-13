@@ -32,8 +32,8 @@
       menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 
       if (menuIconOpen && menuIconClose) {
-        menuIconOpen.hidden = open;
-        menuIconClose.hidden = !open;
+        menuIconOpen.toggleAttribute('hidden', open);
+        menuIconClose.toggleAttribute('hidden', !open);
       }
 
       updateHeaderState();
@@ -921,5 +921,29 @@
 
       typingTimer = window.setTimeout(stepTyping, TYPING_SPEED_MS);
     }
+  }
+  /* ========================================================================
+     8. MOBILE FOOTER SOCIAL PLACEMENT
+     ======================================================================== */
+  const footerBrandCol = document.querySelector('.footer-brand-col');
+  const footerConnect = document.querySelector('.footer-connect');
+  const footerBottomBar = document.querySelector('.footer-bottom-bar');
+  const footerBackToTop = document.querySelector('.footer-back-to-top');
+
+  if (footerBrandCol && footerConnect && footerBottomBar && footerBackToTop) {
+    const mobileFooterQuery = window.matchMedia('(max-width: 639px)');
+
+    const syncFooterConnectPlacement = () => {
+      if (mobileFooterQuery.matches) {
+        if (footerConnect.parentElement !== footerBottomBar) {
+          footerBottomBar.insertBefore(footerConnect, footerBackToTop);
+        }
+      } else if (footerConnect.parentElement !== footerBrandCol) {
+        footerBrandCol.appendChild(footerConnect);
+      }
+    };
+
+    mobileFooterQuery.addEventListener('change', syncFooterConnectPlacement);
+    syncFooterConnectPlacement();
   }
 })();
