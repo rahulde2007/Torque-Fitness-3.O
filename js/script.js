@@ -314,8 +314,8 @@
     };
 
     const updatePlayButton = () => {
-      iconPause.hidden = !isPlaying;
-      iconPlay.hidden = isPlaying;
+      iconPause.toggleAttribute('hidden', !isPlaying);
+      iconPlay.toggleAttribute('hidden', isPlaying);
       playToggleBtn.setAttribute('aria-label', isPlaying ? 'Pause slideshow' : 'Play slideshow');
     };
 
