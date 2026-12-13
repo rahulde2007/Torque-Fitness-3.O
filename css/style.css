@@ -2825,6 +2825,24 @@ section[id] {
   background: #e4405f;
 }
 
+/* WhatsApp */
+.wrapper .whatsapp:hover,
+.wrapper .whatsapp:focus-visible {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.wrapper .whatsapp:hover .tooltip,
+.wrapper .whatsapp:focus-visible .tooltip {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.wrapper .whatsapp:hover .tooltip::before,
+.wrapper .whatsapp:focus-visible .tooltip::before {
+  background: #25d366;
+}
+
 .footer-col {
   min-width: 0;
   display: flex;
