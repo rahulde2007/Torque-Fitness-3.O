@@ -818,7 +818,7 @@ section[id] {
   flex-direction: column;
   justify-content: center;
   background-color: var(--color-navy-deep);
-  background-image: url('../assets/Hero.webp');
+  background-image: url('assets/Hero.webp');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: 58% 20%;

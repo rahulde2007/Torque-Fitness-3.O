@@ -217,7 +217,7 @@
     {
       id: '01',
       title: 'Weight Training',
-      src: '../assets/Photo%201.jpg',
+      src: 'assets/Photo%201.jpg',
       alt: 'Free-weight dumbbell rack and Olympic barbells at TORQUE FITNESS 3.0',
       width: 1280,
       height: 960,
@@ -226,7 +226,7 @@
     {
       id: '02',
       title: 'Cardio',
-      src: '../assets/Photo%203.jpg',
+      src: 'assets/Photo%203.jpg',
       alt: 'Viva Fitness treadmills, elliptical, and spin bikes in the cardio zone',
       width: 1280,
       height: 960,
@@ -235,7 +235,7 @@
     {
       id: '03',
       title: 'Personal Training',
-      src: '../assets/Photo%206.jpg',
+      src: 'assets/Photo%206.jpg',
       alt: 'Viva Fitness strength station inside TORQUE FITNESS 3.0',
       width: 960,
       height: 1280,
@@ -244,7 +244,7 @@
     {
       id: '04',
       title: 'Strength & Conditioning',
-      src: '../assets/Photo%202.png',
+      src: 'assets/Photo%202.png',
       alt: 'Strength and functional training floor at TORQUE FITNESS 3.0',
       width: 1360,
       height: 1020,
@@ -253,7 +253,7 @@
     {
       id: '05',
       title: 'Group Fitness',
-      src: '../assets/Photo%205.jpg',
+      src: 'assets/Photo%205.jpg',
       alt: 'Indoor cycling bikes and group conditioning area at TORQUE FITNESS 3.0',
       width: 1280,
       height: 960,
