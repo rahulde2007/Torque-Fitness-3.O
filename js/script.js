@@ -774,4 +774,68 @@
     }
     syncAboutVideoButton();
   }
+
+  /* ========================================================================
+     7. HERO HEADLINE TYPING ANIMATION
+     ======================================================================== */
+  const heroHeadline = document.getElementById('hero-headline');
+
+  if (heroHeadline && heroHeadline.dataset.typed !== 'true') {
+    const fullHeadlineText = heroHeadline.textContent.trim();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    heroHeadline.dataset.typed = 'true';
+
+    if (fullHeadlineText && !reducedMotion.matches) {
+      const TYPING_SPEED_MS = 85;
+      const CURSOR_FADE_DELAY_MS = 450;
+
+      const sizer = document.createElement('span');
+      sizer.className = 'hero-headline-sizer';
+      sizer.setAttribute('aria-hidden', 'true');
+      sizer.textContent = fullHeadlineText;
+
+      const typed = document.createElement('span');
+      typed.className = 'hero-headline-typed';
+      typed.setAttribute('aria-hidden', 'true');
+
+      heroHeadline.setAttribute('aria-label', fullHeadlineText);
+      heroHeadline.replaceChildren(sizer, typed);
+
+      let charIndex = 0;
+      let typingTimer = null;
+
+      const finishTyping = () => {
+        if (typingTimer !== null) {
+          window.clearTimeout(typingTimer);
+          typingTimer = null;
+        }
+        typed.textContent = fullHeadlineText;
+        window.setTimeout(() => {
+          typed.classList.add('is-done');
+        }, CURSOR_FADE_DELAY_MS);
+      };
+
+      const stepTyping = () => {
+        if (reducedMotion.matches) {
+          finishTyping();
+          return;
+        }
+        charIndex += 1;
+        typed.textContent = fullHeadlineText.slice(0, charIndex);
+        if (charIndex < fullHeadlineText.length) {
+          typingTimer = window.setTimeout(stepTyping, TYPING_SPEED_MS);
+        } else {
+          finishTyping();
+        }
+      };
+
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          finishTyping();
+        }
+      });
+
+      typingTimer = window.setTimeout(stepTyping, TYPING_SPEED_MS);
+    }
+  }
 })();
