@@ -661,4 +661,63 @@
 
     buildDots();
   }
+
+  /* ========================================================================
+     5. CONTACT FORM VALIDATION & MAILTO HANDOFF
+     ======================================================================== */
+  const contactForm = document.getElementById('contact-form');
+  const contactSubmitBtn = document.getElementById('contact-submit');
+  const contactStatus = document.getElementById('contact-form-status');
+
+  if (contactForm && contactSubmitBtn && contactStatus) {
+    let isSubmitting = false;
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const messageInput = document.getElementById('contact-message');
+
+      [nameInput, emailInput, messageInput].forEach((field) => {
+        if (field && typeof field.value === 'string') {
+          field.value = field.value.trim();
+        }
+      });
+
+      if (!contactForm.checkValidity()) {
+        contactStatus.hidden = false;
+        contactStatus.classList.add('is-error');
+        contactStatus.textContent = 'Please complete all required fields with a valid email address.';
+        contactForm.reportValidity();
+        return;
+      }
+
+      isSubmitting = true;
+      contactSubmitBtn.disabled = true;
+
+      const name = nameInput.value;
+      const email = emailInput.value;
+      const message = messageInput.value;
+
+      const mailtoSubject = `Gym Enquiry from ${name}`;
+      const mailtoBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+      const mailtoUrl =
+        `mailto:Sanjibdatta2nov@gmail.com?subject=${encodeURIComponent(mailtoSubject)}` +
+        `&body=${encodeURIComponent(mailtoBody)}`;
+
+      contactStatus.hidden = false;
+      contactStatus.classList.remove('is-error');
+      contactStatus.textContent =
+        'Opening your email app to send this enquiry to Sanjibdatta2nov@gmail.com.';
+
+      window.location.href = mailtoUrl;
+
+      window.setTimeout(() => {
+        isSubmitting = false;
+        contactSubmitBtn.disabled = false;
+      }, 1500);
+    });
+  }
 })();
