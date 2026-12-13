@@ -662,7 +662,22 @@ section[id] {
 .hero-cta-wrap {
   margin-top: var(--space-8);
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: var(--space-4);
+}
+
+.hero-trial-btn {
+  background-color: rgba(11, 27, 53, 0.72);
+  border-color: var(--color-white);
+}
+
+.hero-trial-btn:hover,
+.hero-trial-btn:focus-visible {
+  background-color: var(--color-white);
+  border-color: var(--color-white);
+  color: var(--color-navy-primary);
 }
 
 .hero-direct-contact {
