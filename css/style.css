@@ -440,8 +440,9 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  min-height: 76px;
+  gap: var(--space-4);
+  min-height: 60px;
+  padding-block: 0.35rem;
 }
 
 .desktop-nav {
@@ -451,14 +452,14 @@ section[id] {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
 .nav-link {
   position: relative;
   display: inline-block;
-  padding-block: var(--space-2);
-  font-size: var(--text-nav);
+  padding-block: 0.35rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: var(--tracking-nav);
   text-transform: uppercase;
@@ -493,8 +494,8 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border: var(--border-thin) solid var(--color-border-dark-strong);
   border-radius: var(--radius-sm);
   color: var(--color-white);
