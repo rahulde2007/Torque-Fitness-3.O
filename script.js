@@ -217,7 +217,8 @@
     {
       id: '01',
       title: 'Weight Training',
-      src: 'assets/Photo%201.jpg',
+      src: 'assets/Photo%201.webp',
+      srcset: 'assets/Photo%201-mobile.webp 640w, assets/Photo%201.webp 1280w',
       alt: 'Free-weight dumbbell rack and Olympic barbells at TORQUE FITNESS 3.0',
       width: 1280,
       height: 960,
@@ -226,7 +227,8 @@
     {
       id: '02',
       title: 'Cardio',
-      src: 'assets/Photo%203.jpg',
+      src: 'assets/Photo%203.webp',
+      srcset: 'assets/Photo%203-mobile.webp 640w, assets/Photo%203.webp 1280w',
       alt: 'Viva Fitness treadmills, elliptical, and spin bikes in the cardio zone',
       width: 1280,
       height: 960,
@@ -235,7 +237,8 @@
     {
       id: '03',
       title: 'Personal Training',
-      src: 'assets/Photo%206.jpg',
+      src: 'assets/Photo%206.webp',
+      srcset: 'assets/Photo%206-mobile.webp 480w, assets/Photo%206.webp 960w',
       alt: 'Viva Fitness strength station inside TORQUE FITNESS 3.0',
       width: 960,
       height: 1280,
@@ -244,7 +247,8 @@
     {
       id: '04',
       title: 'Strength & Conditioning',
-      src: 'assets/Photo%202.png',
+      src: 'assets/Photo%202.webp',
+      srcset: 'assets/Photo%202-mobile.webp 680w, assets/Photo%202.webp 1360w',
       alt: 'Strength and functional training floor at TORQUE FITNESS 3.0',
       width: 1360,
       height: 1020,
@@ -253,7 +257,8 @@
     {
       id: '05',
       title: 'Group Fitness',
-      src: 'assets/Photo%205.jpg',
+      src: 'assets/Photo%205.webp',
+      srcset: 'assets/Photo%205-mobile.webp 640w, assets/Photo%205.webp 1280w',
       alt: 'Indoor cycling bikes and group conditioning area at TORQUE FITNESS 3.0',
       width: 1280,
       height: 960,
@@ -285,6 +290,11 @@
       });
 
       servicePreviewImage.src = item.src;
+      if (item.srcset) {
+        servicePreviewImage.srcset = item.srcset;
+      } else {
+        servicePreviewImage.removeAttribute('srcset');
+      }
       servicePreviewImage.alt = item.alt;
       servicePreviewImage.width = item.width;
       servicePreviewImage.height = item.height;

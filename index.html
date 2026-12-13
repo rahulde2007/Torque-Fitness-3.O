@@ -42,7 +42,8 @@
     />
     <link rel="icon" type="image/jpeg" href="assets/Torque%20Fitness%203.0%20.jpeg" />
     <link rel="apple-touch-icon" href="assets/Torque%20Fitness%203.0%20.jpeg" />
-    <link rel="preload" as="image" href="assets/Hero.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/Hero-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/Hero.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
 
     <!-- Local SEO Structured Data -->
@@ -96,14 +97,18 @@
       <div class="container container--wide navbar-inner">
         <a href="#home" class="brand-lockup" aria-label="TORQUE FITNESS 3.0 — Home">
           <span class="wordmark-frame">
-            <img
-              src="assets/Torque%20Fitness%203.0%20.jpeg"
-              alt="TORQUE FITNESS 3.0"
-              width="56"
-              height="56"
-              decoding="async"
-              class="wordmark-image"
-            />
+            <picture>
+              <source type="image/webp" srcset="assets/Torque%20Fitness%203.0-96.webp" />
+              <img
+                src="assets/Torque%20Fitness%203.0%20.jpeg"
+                alt="TORQUE FITNESS 3.0"
+                width="48"
+                height="48"
+                decoding="async"
+                fetchpriority="high"
+                class="wordmark-image"
+              />
+            </picture>
           </span>
           <span class="brand-wordmark" aria-hidden="true">
             <span class="brand-wordmark-main">TORQUE</span>
@@ -370,7 +375,7 @@
                       alt="Sanchari Ghatak"
                       width="44"
                       height="44"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       class="testimonial-avatar-img"
                     />
@@ -405,7 +410,7 @@
                       alt="Saqulain Umar"
                       width="44"
                       height="44"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       class="testimonial-avatar-img"
                     />
@@ -440,7 +445,7 @@
                       alt="Srijonee Bhattacharyya"
                       width="44"
                       height="44"
-                      loading="eager"
+                      loading="lazy"
                       decoding="async"
                       class="testimonial-avatar-img"
                     />
@@ -803,7 +808,7 @@
                     id="about-tour-video"
                     class="about-image"
                     src="assets/Visit%20the%20gym.mp4"
-                    poster="assets/Photo%202.png"
+                    poster="assets/Photo%202.webp"
                     autoplay
                     muted
                     loop
@@ -1125,7 +1130,9 @@
                 <div class="services-image-frame">
                   <img
                     id="service-preview-image"
-                    src="assets/Photo%201.jpg"
+                    src="assets/Photo%201.webp"
+                    srcset="assets/Photo%201-mobile.webp 640w, assets/Photo%201.webp 1280w"
+                    sizes="(max-width: 1023px) 92vw, 45vw"
                     alt="Free-weight dumbbell rack and Olympic barbells at TORQUE FITNESS 3.0"
                     width="1280"
                     height="960"
@@ -1186,166 +1193,243 @@
               <div id="gallery-track" class="gallery-track">
                 <div class="gallery-slide" data-pos="0" aria-hidden="false">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%201.jpg"
-                      alt="Dumbbell rack and Olympic barbells at TORQUE FITNESS 3.0"
-                      width="1280"
-                      height="960"
-                      loading="eager"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%201-mobile.webp 640w, assets/Photo%201.webp 1280w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%201.jpg"
+                        alt="Dumbbell rack and Olympic barbells at TORQUE FITNESS 3.0"
+                        width="1280"
+                        height="960"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="1" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%202.png"
-                      alt="Wide view of the main air-conditioned gym floor at TORQUE FITNESS 3.0"
-                      width="1360"
-                      height="1020"
-                      loading="eager"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%202-mobile.webp 680w, assets/Photo%202.webp 1360w"
+                        sizes="(max-width: 639px) 56vw, (max-width: 1023px) 288px, 310px"
+                      />
+                      <img
+                        src="assets/Photo%202.png"
+                        alt="Wide view of the main air-conditioned gym floor at TORQUE FITNESS 3.0"
+                        width="1360"
+                        height="1020"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="2" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%203.jpg"
-                      alt="Commercial treadmills, elliptical trainer, and spin bikes at TORQUE FITNESS 3.0"
-                      width="1280"
-                      height="960"
-                      loading="eager"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%203-mobile.webp 640w, assets/Photo%203.webp 1280w"
+                        sizes="(max-width: 639px) 46vw, 260px"
+                      />
+                      <img
+                        src="assets/Photo%203.jpg"
+                        alt="Commercial treadmills, elliptical trainer, and spin bikes at TORQUE FITNESS 3.0"
+                        width="1280"
+                        height="960"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%204.jpg"
-                      alt="Viva Fitness Q5 commercial treadmills inside TORQUE FITNESS 3.0"
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%204-mobile.webp 480w, assets/Photo%204.webp 960w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%204.jpg"
+                        alt="Viva Fitness Q5 commercial treadmills inside TORQUE FITNESS 3.0"
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%205.jpg"
-                      alt="Indoor cycling spin bikes in the conditioning area"
-                      width="1280"
-                      height="960"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%205-mobile.webp 640w, assets/Photo%205.webp 1280w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%205.jpg"
+                        alt="Indoor cycling spin bikes in the conditioning area"
+                        width="1280"
+                        height="960"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%206.jpg"
-                      alt="Viva Fitness assisted dip and chin-up machine on the gym floor"
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%206-mobile.webp 480w, assets/Photo%206.webp 960w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%206.jpg"
+                        alt="Viva Fitness assisted dip and chin-up machine on the gym floor"
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%207.jpg"
-                      alt="Preacher curl bench and upper-body training station"
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%207-mobile.webp 480w, assets/Photo%207.webp 960w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%207.jpg"
+                        alt="Preacher curl bench and upper-body training station"
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%208.jpg"
-                      alt="Commercial upper-body strength training equipment at TORQUE FITNESS 3.0"
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%208-mobile.webp 480w, assets/Photo%208.webp 960w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%208.jpg"
+                        alt="Commercial upper-body strength training equipment at TORQUE FITNESS 3.0"
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="hidden" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%209.jpg"
-                      alt="Heavy-duty plate-loaded leg press machine on rubberized flooring"
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%209-mobile.webp 480w, assets/Photo%209.webp 960w"
+                        sizes="(max-width: 639px) 68vw, (max-width: 1023px) 320px, 350px"
+                      />
+                      <img
+                        src="assets/Photo%209.jpg"
+                        alt="Heavy-duty plate-loaded leg press machine on rubberized flooring"
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="-2" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%2010.jpg"
-                      alt="Strength and cable training stations at TORQUE FITNESS 3.0"
-                      width="960"
-                      height="1280"
-                      loading="eager"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%2010-mobile.webp 480w, assets/Photo%2010.webp 960w"
+                        sizes="(max-width: 639px) 46vw, 260px"
+                      />
+                      <img
+                        src="assets/Photo%2010.jpg"
+                        alt="Strength and cable training stations at TORQUE FITNESS 3.0"
+                        width="960"
+                        height="1280"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
                 <div class="gallery-slide" data-pos="-1" aria-hidden="true">
                   <div class="gallery-card">
-                    <img
-                      src="assets/Photo%2011.jpg"
-                      alt="Viva Fitness selectorized leg extension machine"
-                      width="960"
-                      height="1280"
-                      loading="eager"
-                      decoding="async"
-                      draggable="false"
-                      class="gallery-slide-image"
-                    />
+                    <picture>
+                      <source
+                        type="image/webp"
+                        srcset="assets/Photo%2011-mobile.webp 480w, assets/Photo%2011.webp 960w"
+                        sizes="(max-width: 639px) 56vw, (max-width: 1023px) 288px, 310px"
+                      />
+                      <img
+                        src="assets/Photo%2011.jpg"
+                        alt="Viva Fitness selectorized leg extension machine"
+                        width="960"
+                        height="1280"
+                        loading="eager"
+                        decoding="async"
+                        draggable="false"
+                        class="gallery-slide-image"
+                      />
+                    </picture>
                     <div class="gallery-card-overlay" aria-hidden="true"></div>
                   </div>
                 </div>
@@ -1698,15 +1782,22 @@
           <div class="passport-layout">
             <div class="passport-media-col">
               <div class="passport-artwork-frame">
-                <img
-                  src="assets/Fitness%20Passport.jpg"
-                  alt="TORQUE FITNESS 3.0 Fitness Passport — 3-session gym experience for ₹99"
-                  width="1024"
-                  height="1536"
-                  loading="lazy"
-                  decoding="async"
-                  class="passport-artwork-image"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="assets/Fitness%20Passport-mobile.webp 512w, assets/Fitness%20Passport.webp 1024w"
+                    sizes="(max-width: 639px) 92vw, 480px"
+                  />
+                  <img
+                    src="assets/Fitness%20Passport.jpg"
+                    alt="TORQUE FITNESS 3.0 Fitness Passport — 3-session gym experience for ₹99"
+                    width="1024"
+                    height="1536"
+                    loading="lazy"
+                    decoding="async"
+                    class="passport-artwork-image"
+                  />
+                </picture>
               </div>
             </div>
 

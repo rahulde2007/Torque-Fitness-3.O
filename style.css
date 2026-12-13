@@ -818,7 +818,7 @@ section[id] {
   flex-direction: column;
   justify-content: center;
   background-color: var(--color-navy-deep);
-  background-image: url('assets/Hero.webp');
+  background-image: url('assets/Hero-mobile.webp');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: 58% 20%;
@@ -1113,6 +1113,7 @@ section[id] {
 
 @media (min-width: 768px) {
   .hero {
+    background-image: url('assets/Hero.webp');
     background-position: 54% 22%;
   }
 
