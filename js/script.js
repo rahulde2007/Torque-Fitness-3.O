@@ -720,4 +720,58 @@
       }, 1500);
     });
   }
+
+  /* ========================================================================
+     6. ABOUT SECTION GYM TOUR VIDEO CONTROLS
+     ======================================================================== */
+  const aboutVideo = document.getElementById('about-tour-video');
+  const aboutVideoToggle = document.getElementById('about-video-toggle');
+  const aboutVideoIconPause = document.getElementById('about-video-icon-pause');
+  const aboutVideoIconPlay = document.getElementById('about-video-icon-play');
+
+  if (aboutVideo && aboutVideoToggle && aboutVideoIconPause && aboutVideoIconPlay) {
+    const enforceMuted = () => {
+      aboutVideo.muted = true;
+      aboutVideo.defaultMuted = true;
+      aboutVideo.volume = 0;
+    };
+
+    const syncAboutVideoButton = () => {
+      const isPaused = aboutVideo.paused;
+      aboutVideoIconPause.toggleAttribute('hidden', isPaused);
+      aboutVideoIconPlay.toggleAttribute('hidden', !isPaused);
+      aboutVideoToggle.setAttribute(
+        'aria-label',
+        isPaused ? 'Play gym tour video' : 'Pause gym tour video'
+      );
+      aboutVideoToggle.setAttribute('aria-pressed', String(!isPaused));
+    };
+
+    enforceMuted();
+    aboutVideo.addEventListener('volumechange', enforceMuted);
+    aboutVideo.addEventListener('play', syncAboutVideoButton);
+    aboutVideo.addEventListener('pause', syncAboutVideoButton);
+
+    aboutVideoToggle.addEventListener('click', () => {
+      enforceMuted();
+      if (aboutVideo.paused) {
+        const playAttempt = aboutVideo.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+          playAttempt.catch(() => {
+            syncAboutVideoButton();
+          });
+        }
+      } else {
+        aboutVideo.pause();
+      }
+    });
+
+    const initialPlay = aboutVideo.play();
+    if (initialPlay && typeof initialPlay.catch === 'function') {
+      initialPlay.catch(() => {
+        syncAboutVideoButton();
+      });
+    }
+    syncAboutVideoButton();
+  }
 })();

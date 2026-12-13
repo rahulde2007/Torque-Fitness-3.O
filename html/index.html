@@ -796,15 +796,51 @@
             <div class="about-body-grid">
               <figure class="about-media-col">
                 <div class="about-image-frame">
-                  <img
-                    src="../assets/Photo%202.webp"
-                    alt="Inside the air-conditioned training floor at TORQUE FITNESS 3.0 in Jadavpur, Kolkata"
-                    width="1360"
-                    height="1020"
-                    loading="lazy"
-                    decoding="async"
+                  <video
+                    id="about-tour-video"
                     class="about-image"
-                  />
+                    src="../assets/Visit%20the%20gym.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    aria-label="Tour of the air-conditioned training floor at TORQUE FITNESS 3.0 in Jadavpur, Kolkata"
+                  ></video>
+                  <button
+                    id="about-video-toggle"
+                    type="button"
+                    class="about-video-toggle"
+                    aria-label="Pause gym tour video"
+                    aria-pressed="false"
+                  >
+                    <svg
+                      id="about-video-icon-pause"
+                      width="14"
+                      height="16"
+                      viewBox="0 0 12 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="about-video-icon"
+                      aria-hidden="true"
+                    >
+                      <rect width="3.5" height="14" rx="1.75" fill="currentColor" />
+                      <rect x="8.5" width="3.5" height="14" rx="1.75" fill="currentColor" />
+                    </svg>
+                    <svg
+                      id="about-video-icon-play"
+                      width="14"
+                      height="16"
+                      viewBox="0 0 12 14"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="about-video-icon about-video-icon--play"
+                      aria-hidden="true"
+                      hidden
+                    >
+                      <path d="M11.5 7L1 13V1L11.5 7Z" fill="currentColor" />
+                    </svg>
+                  </button>
                 </div>
                 <figcaption class="about-image-caption">
                   Main Training Floor · Viva Fitness Equipped
