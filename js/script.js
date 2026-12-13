@@ -351,6 +351,7 @@
       iconPause.toggleAttribute('hidden', !isPlaying);
       iconPlay.toggleAttribute('hidden', isPlaying);
       playToggleBtn.setAttribute('aria-label', isPlaying ? 'Pause slideshow' : 'Play slideshow');
+      playToggleBtn.setAttribute('aria-pressed', String(isPlaying));
     };
 
     const renderIndicators = () => {
@@ -763,7 +764,8 @@
   const aboutVideoIconPlay = document.getElementById('about-video-icon-play');
 
   if (aboutVideo && aboutVideoToggle && aboutVideoIconPause && aboutVideoIconPlay) {
-    let userPausedVideo = false;
+    const aboutReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let userPausedVideo = aboutReducedMotion.matches;
 
     const enforceMuted = () => {
       aboutVideo.muted = true;
@@ -787,6 +789,13 @@
     aboutVideo.addEventListener('play', syncAboutVideoButton);
     aboutVideo.addEventListener('pause', syncAboutVideoButton);
 
+    aboutReducedMotion.addEventListener('change', () => {
+      if (aboutReducedMotion.matches && !aboutVideo.paused) {
+        userPausedVideo = true;
+        aboutVideo.pause();
+      }
+    });
+
     aboutVideoToggle.addEventListener('click', () => {
       enforceMuted();
       if (aboutVideo.paused) {
@@ -809,7 +818,7 @@
           const entry = entries[0];
           if (!entry) return;
           if (entry.isIntersecting) {
-            if (!userPausedVideo && aboutVideo.paused) {
+            if (!userPausedVideo && !aboutReducedMotion.matches && aboutVideo.paused) {
               enforceMuted();
               const playAttempt = aboutVideo.play();
               if (playAttempt && typeof playAttempt.catch === 'function') {
@@ -827,11 +836,15 @@
       videoObserver.observe(aboutVideo);
     }
 
-    const initialPlay = aboutVideo.play();
-    if (initialPlay && typeof initialPlay.catch === 'function') {
-      initialPlay.catch(() => {
-        syncAboutVideoButton();
-      });
+    if (aboutReducedMotion.matches) {
+      aboutVideo.pause();
+    } else {
+      const initialPlay = aboutVideo.play();
+      if (initialPlay && typeof initialPlay.catch === 'function') {
+        initialPlay.catch(() => {
+          syncAboutVideoButton();
+        });
+      }
     }
     syncAboutVideoButton();
   }
