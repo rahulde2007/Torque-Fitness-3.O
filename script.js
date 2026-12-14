@@ -48,7 +48,7 @@
             if (!isMenuOpen) {
               mobileDrawer.hidden = true;
             }
-          }, 290);
+          }, 270);
         }
       }
 
@@ -66,7 +66,7 @@
     mobileDrawer.addEventListener('transitionend', (event) => {
       if (
         event.target === mobileDrawer &&
-        event.propertyName === 'grid-template-rows' &&
+        event.propertyName === 'transform' &&
         !isMenuOpen
       ) {
         if (drawerCloseTimer !== null) {
