@@ -538,9 +538,22 @@ section[id] {
     border-color var(--transition-base);
 }
 
-.site-header.is-solid {
+.site-header.is-solid,
+.subpage .site-header {
   background: var(--color-navy-deep);
   border-bottom-color: var(--color-border-dark);
+}
+
+[data-route][hidden] {
+  display: none;
+}
+
+.subpage #about,
+.subpage #services,
+.subpage #facilities,
+.subpage #membership,
+.subpage #contact {
+  padding-top: calc(72px + clamp(2.25rem, 4.5vw, 4rem));
 }
 
 .navbar-inner {
@@ -799,7 +812,8 @@ section[id] {
   transition: color var(--transition-fast);
 }
 
-.mobile-link:hover {
+.mobile-link:hover,
+.mobile-link[aria-current='page'] {
   color: var(--color-orange-accent);
 }
 

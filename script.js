@@ -66,15 +66,39 @@
   }
 
   /* ========================================================================
-     1B. DESKTOP GLOWING TAB NAVIGATION
+     1B. DESKTOP GLOWING TAB NAVIGATION & HASH ROUTING
      ======================================================================== */
   const desktopNav = document.querySelector('.desktop-nav');
+  const routeSections = Array.from(document.querySelectorAll('[data-route]'));
+  const mobileLinks = Array.from(document.querySelectorAll('.mobile-link'));
+  const ROUTE_TITLES = {
+    home: 'Torque Fitness 3.0 | Premium Gym in Jadavpur, Kolkata',
+    about: 'About Us | Torque Fitness 3.0 — Jadavpur, Kolkata',
+    services: 'Services | Torque Fitness 3.0 — Jadavpur, Kolkata',
+    facilities: 'Facilities & Equipment | Torque Fitness 3.0 — Jadavpur, Kolkata',
+    membership: 'Membership & ₹99 Fitness Passport | Torque Fitness 3.0',
+    contact: 'Contact & Location | Torque Fitness 3.0 — Jadavpur, Kolkata',
+  };
+  const HASH_TO_ROUTE = {
+    '': 'home',
+    '#': 'home',
+    '#home': 'home',
+    '#testimonials': 'home',
+    '#about': 'about',
+    '#services': 'services',
+    '#facilities': 'facilities',
+    '#why-choose': 'facilities',
+    '#membership': 'membership',
+    '#fitness-passport': 'membership',
+    '#contact': 'contact',
+  };
+  let currentRoute = 'home';
+
   if (desktopNav) {
     const navItems = Array.from(desktopNav.querySelectorAll('.nav-list li'));
     const navLinks = Array.from(desktopNav.querySelectorAll('.nav-list li a'));
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeLi = navItems.find((item) => item.classList.contains('active')) || navItems[0] || null;
-    let scrollSyncRaf = null;
 
     const inverseMousePosition = (element, event) => {
       const rect = element.getBoundingClientRect();
@@ -106,52 +130,60 @@
     const setActiveTab = (targetLi) => {
       if (!targetLi) return;
       navItems.forEach((item) => item.classList.remove('active'));
+      navLinks.forEach((link) => link.removeAttribute('aria-current'));
       targetLi.classList.add('active');
+      const activeLink = targetLi.querySelector('a');
+      if (activeLink) activeLink.setAttribute('aria-current', 'page');
       activeLi = targetLi;
       positionIndicator(targetLi);
     };
 
-    const findItemByHash = (hash) => {
-      if (!hash) return null;
-      const matchLink = navLinks.find((link) => link.getAttribute('href') === hash);
-      return matchLink ? matchLink.closest('li') : null;
-    };
-
-    let cachedNavSections = [];
-
-    const refreshNavSectionOffsets = () => {
-      cachedNavSections = navLinks
-        .map((link) => {
-          const href = link.getAttribute('href');
-          if (!href || !href.startsWith('#')) return null;
-          const section = document.querySelector(href);
-          if (!section) return null;
-          return {
-            li: link.closest('li'),
-            section,
-            top: section.offsetTop,
-          };
-        })
-        .filter((entry) => entry && entry.li);
-    };
-
-    const syncActiveFromScroll = () => {
-      scrollSyncRaf = null;
-      if (cachedNavSections.length === 0) {
-        refreshNavSectionOffsets();
+    const applyRoute = (rawHash, shouldScroll = true) => {
+      if (rawHash === '#top' || rawHash === '#main-content') {
+        return;
       }
-      const scrollMarker = window.scrollY + 140;
-      let currentMatch = navItems[0] || null;
 
-      for (let i = 0; i < cachedNavSections.length; i += 1) {
-        if (cachedNavSections[i].top <= scrollMarker) {
-          currentMatch = cachedNavSections[i].li;
+      const route = HASH_TO_ROUTE[rawHash] || 'home';
+      const routeChanged = route !== currentRoute;
+      currentRoute = route;
+
+      routeSections.forEach((section) => {
+        section.hidden = section.dataset.route !== route;
+      });
+
+      if (document.body) {
+        document.body.classList.toggle('subpage', route !== 'home');
+      }
+      if (ROUTE_TITLES[route]) {
+        document.title = ROUTE_TITLES[route];
+      }
+
+      const targetHref = `#${route}`;
+      const matchLink = navLinks.find((link) => link.getAttribute('href') === targetHref);
+      if (matchLink) {
+        setActiveTab(matchLink.closest('li'));
+      }
+
+      mobileLinks.forEach((link) => {
+        if (link.getAttribute('href') === targetHref) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+
+      if (shouldScroll) {
+        if (rawHash === '#testimonials' || rawHash === '#why-choose') {
+          const targetEl = document.querySelector(rawHash);
+          if (targetEl && typeof targetEl.scrollIntoView === 'function') {
+            targetEl.scrollIntoView({ behavior: 'auto' });
+          }
+        } else if (routeChanged) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
       }
 
-      if (currentMatch && currentMatch !== activeLi) {
-        setActiveTab(currentMatch);
-      }
+      window.dispatchEvent(new CustomEvent('torque:routechange', { detail: { route } }));
     };
 
     navLinks.forEach((link) => {
@@ -176,36 +208,24 @@
     });
 
     const initializeTabs = () => {
-      refreshNavSectionOffsets();
-      const hashItem = findItemByHash(window.location.hash);
-      if (hashItem) {
-        setActiveTab(hashItem);
-      } else {
-        syncActiveFromScroll();
-        if (activeLi) {
-          positionIndicator(activeLi);
-        }
-      }
+      applyRoute(window.location.hash || '#home', false);
     };
 
     window.addEventListener('DOMContentLoaded', initializeTabs);
-    window.addEventListener('load', refreshNavSectionOffsets);
     window.addEventListener('hashchange', () => {
-      const hashItem = findItemByHash(window.location.hash);
-      if (hashItem) setActiveTab(hashItem);
+      applyRoute(window.location.hash || '#home', true);
     });
-    window.addEventListener('resize', () => {
-      refreshNavSectionOffsets();
+    window.addEventListener('load', () => {
       if (activeLi) positionIndicator(activeLi);
     });
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (scrollSyncRaf !== null) return;
-        scrollSyncRaf = window.requestAnimationFrame(syncActiveFromScroll);
-      },
-      { passive: true }
-    );
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (activeLi) positionIndicator(activeLi);
+      });
+    }
+    window.addEventListener('resize', () => {
+      if (activeLi) positionIndicator(activeLi);
+    });
 
     initializeTabs();
   }
@@ -564,7 +584,18 @@
 
     updatePlayButton();
     renderGallery();
-    startAutoplay();
+    if (currentRoute === 'facilities') {
+      startAutoplay();
+    }
+
+    window.addEventListener('torque:routechange', (event) => {
+      if (event.detail && event.detail.route === 'facilities') {
+        renderGallery();
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    });
   }
 
   /* ========================================================================
@@ -846,7 +877,7 @@
       videoObserver.observe(aboutVideo);
     }
 
-    if (aboutReducedMotion.matches) {
+    if (aboutReducedMotion.matches || currentRoute !== 'about') {
       aboutVideo.pause();
     } else {
       const initialPlay = aboutVideo.play();
@@ -856,6 +887,22 @@
         });
       }
     }
+
+    window.addEventListener('torque:routechange', (event) => {
+      if (event.detail && event.detail.route === 'about') {
+        if (!userPausedVideo && !aboutReducedMotion.matches && aboutVideo.paused) {
+          enforceMuted();
+          const playAttempt = aboutVideo.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') {
+            playAttempt.catch(() => {
+              syncAboutVideoButton();
+            });
+          }
+        }
+      } else if (!aboutVideo.paused) {
+        aboutVideo.pause();
+      }
+    });
     syncAboutVideoButton();
   }
 
