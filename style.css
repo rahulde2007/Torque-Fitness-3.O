@@ -4246,6 +4246,14 @@ section[id] {
   }
 }
 
+@media (max-width: 767px) {
+  .home-about-btn {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 450px) {
   .home-about {
     padding: 28px 16px;
