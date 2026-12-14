@@ -4509,6 +4509,152 @@ section[id] {
 }
 
 /* ==========================================================================
+   HOME REASONS TO JOIN SECTION (GYM24 Reference Layout)
+   ========================================================================== */
+.home-reasons {
+  background-color: var(--color-navy-deep);
+  color: var(--color-white);
+  padding: clamp(3.5rem, 6vw, 5.5rem) 9%;
+  position: relative;
+  overflow-x: clip;
+}
+
+.home-reasons-main-container {
+  max-width: var(--container-main);
+  margin-inline: auto;
+}
+
+.home-reasons-title {
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.home-reasons-title h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.home-reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: clamp(2.75rem, 5vw, 4.5rem);
+  column-gap: clamp(2.5rem, 8vw, 9rem);
+  align-content: center;
+}
+
+.home-reason-card {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.home-reason-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  margin-right: 1.75rem;
+}
+
+.home-reason-img img {
+  display: block;
+  width: auto;
+  max-width: 50px;
+  height: auto;
+  /* Tint RGBA transparent PNGs to Torque Orange (#E84B12) */
+  filter: brightness(0) saturate(100%) invert(35%) sepia(100%) saturate(1000%) hue-rotate(352deg)
+    brightness(88%);
+}
+
+.home-reason-content {
+  min-width: 0;
+}
+
+.home-reason-card-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.home-reason-desc {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--color-text-inverse-muted);
+}
+
+.home-reasons-cta {
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+@media (max-width: 1000px) {
+  .home-reasons {
+    padding: 48px 24px;
+  }
+
+  .home-reasons-title h2 {
+    text-align: center;
+  }
+
+  .home-reasons-grid {
+    row-gap: 3.5rem;
+    column-gap: 2.5rem;
+  }
+
+  .home-reasons-cta {
+    text-align: center;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-reasons-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    justify-items: center;
+  }
+
+  .home-reason-card {
+    width: 85%;
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 450px) {
+  .home-reasons {
+    padding: 40px 16px;
+  }
+
+  .home-reasons-title h2 {
+    font-size: 2.25rem;
+  }
+
+  .home-reason-card {
+    width: 100%;
+  }
+
+  .home-reason-img {
+    width: 44px;
+    margin-right: 1.25rem;
+  }
+
+  .home-reason-img img {
+    max-width: 44px;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
