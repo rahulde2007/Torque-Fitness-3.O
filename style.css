@@ -4381,17 +4381,20 @@ section[id] {
 }
 
 .home-features-heading span {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #e84b12;
   background: #061021;
-  padding: 5px 15px;
+  padding: 4px 12px;
   border: 1px solid #aaa;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 .home-features-box-container {
@@ -4501,9 +4504,9 @@ section[id] {
   }
 
   .home-features-heading span {
-    font-size: 26.4px;
-    padding: 4.4px 13.2px;
-    border-radius: 4.4px;
+    font-size: 20px;
+    padding: 3px 10px;
+    border-radius: 4px;
   }
 
   .home-features-box-container {
@@ -4555,9 +4558,9 @@ section[id] {
   }
 
   .home-features-heading span {
-    font-size: 24px;
-    padding: 4px 12px;
-    border-radius: 4px;
+    font-size: 18px;
+    padding: 3px 9px;
+    border-radius: 3px;
   }
 
   .home-features-box-container {
@@ -4776,17 +4779,20 @@ section[id] {
 }
 
 .home-pricing-heading span {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #e84b12;
   background: #061021;
-  padding: 5px 15px;
+  padding: 4px 12px;
   border: 1px solid #aaa;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 .home-pricing-information {
@@ -4938,9 +4944,9 @@ section[id] {
   }
 
   .home-pricing-heading span {
-    font-size: 26.4px;
-    padding: 4.4px 13.2px;
-    border-radius: 4.4px;
+    font-size: 20px;
+    padding: 3px 10px;
+    border-radius: 4px;
   }
 
   .home-pricing-information span {
@@ -4986,9 +4992,9 @@ section[id] {
 
 @media (max-width: 450px) {
   .home-pricing-heading span {
-    font-size: 24px;
-    padding: 4px 12px;
-    border-radius: 4px;
+    font-size: 18px;
+    padding: 3px 9px;
+    border-radius: 3px;
   }
 
   .home-pricing-information h3 {
@@ -5400,17 +5406,20 @@ section[id] {
 }
 
 .home-see-it-heading span {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #e84b12;
   background: #061021;
-  padding: 5px 15px;
+  padding: 4px 12px;
   border: 1px solid #aaa;
-  border-radius: 5px;
+  border-radius: 4px;
 }
 
 .home-see-it-tagline {
@@ -5448,9 +5457,9 @@ section[id] {
   }
 
   .home-see-it-heading span {
-    font-size: 26.4px;
-    padding: 4.4px 13.2px;
-    border-radius: 4.4px;
+    font-size: 20px;
+    padding: 3px 10px;
+    border-radius: 4px;
   }
 
   .home-see-it-tagline {
@@ -5466,9 +5475,9 @@ section[id] {
 
 @media (max-width: 450px) {
   .home-see-it-heading span {
-    font-size: 24px;
-    padding: 4px 12px;
-    border-radius: 4px;
+    font-size: 18px;
+    padding: 3px 9px;
+    border-radius: 3px;
   }
 
   .home-see-it-tagline {
