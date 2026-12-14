@@ -650,129 +650,207 @@
     testimonialsTrack &&
     testimonialsPrev &&
     testimonialsNext &&
-    testimonialsDots
+    testimonialsDots &&
+    testimonialsTrack.dataset.loopBound !== 'true'
   ) {
-    const testimonialCards = Array.from(testimonialsTrack.querySelectorAll('.testimonial-card'));
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let activeIndex = 0;
-    let lastMaxIndex = -1;
-    let scrollRaf = null;
+    const originalCards = Array.from(testimonialsTrack.querySelectorAll('.testimonial-card'));
+    const realCount = originalCards.length;
 
-    const getVisibleCount = () => {
-      if (window.innerWidth >= 1024) return 3;
-      if (window.innerWidth >= 640) return 2;
-      return 1;
-    };
+    if (realCount > 0) {
+      testimonialsTrack.dataset.loopBound = 'true';
+      const cloneCount = Math.min(3, realCount);
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let activeIndex = 0;
+      let scrollRaf = null;
+      let settleTimer = null;
+      let isRepositioning = false;
 
-    const getMaxIndex = () => Math.max(0, testimonialCards.length - getVisibleCount());
+      const createTestimonialClone = (card) => {
+        const clone = card.cloneNode(true);
+        clone.dataset.clone = 'true';
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        clone.querySelectorAll('a, button').forEach((el) => el.setAttribute('tabindex', '-1'));
+        return clone;
+      };
 
-    const updateButtons = (maxIndex) => {
-      testimonialsPrev.disabled = activeIndex <= 0;
-      testimonialsNext.disabled = activeIndex >= maxIndex;
-    };
-
-    const updateDots = () => {
-      const dots = testimonialsDots.querySelectorAll('.testimonials-dot');
-      dots.forEach((dot, idx) => {
-        const active = idx === activeIndex;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-selected', String(active));
-      });
-    };
-
-    const buildDots = () => {
-      const maxIndex = getMaxIndex();
-      if (maxIndex === lastMaxIndex) {
-        updateDots();
-        updateButtons(maxIndex);
-        return;
+      const leadingFrag = document.createDocumentFragment();
+      for (let i = realCount - cloneCount; i < realCount; i += 1) {
+        leadingFrag.appendChild(createTestimonialClone(originalCards[i]));
       }
+      testimonialsTrack.insertBefore(leadingFrag, testimonialsTrack.firstChild);
 
-      lastMaxIndex = maxIndex;
-      testimonialsDots.innerHTML = '';
-
-      for (let i = 0; i <= maxIndex; i += 1) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = i === activeIndex ? 'testimonials-dot is-active' : 'testimonials-dot';
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-selected', String(i === activeIndex));
-        dot.setAttribute('aria-label', `Show testimonials starting at ${i + 1}`);
-        dot.addEventListener('click', () => scrollToCard(i));
-        testimonialsDots.appendChild(dot);
+      const trailingFrag = document.createDocumentFragment();
+      for (let i = 0; i < cloneCount; i += 1) {
+        trailingFrag.appendChild(createTestimonialClone(originalCards[i]));
       }
+      testimonialsTrack.appendChild(trailingFrag);
 
-      updateButtons(maxIndex);
-    };
+      const getMetrics = () => {
+        const styles = window.getComputedStyle(testimonialsTrack);
+        const gap = Number.parseFloat(styles.columnGap || styles.gap) || 11.2;
+        const firstCard = originalCards[0];
+        const cardWidth = firstCard ? firstCard.getBoundingClientRect().width || 300 : 300;
+        const step =
+          realCount > 1 && originalCards[1].offsetLeft > firstCard.offsetLeft
+            ? originalCards[1].offsetLeft - firstCard.offsetLeft
+            : cardWidth + gap;
+        const origin = firstCard.offsetLeft > 0 ? firstCard.offsetLeft : cloneCount * step;
+        const span = realCount * step;
+        return { step, origin, span };
+      };
 
-    const scrollToCard = (targetIndex) => {
-      const maxIndex = getMaxIndex();
-      activeIndex = Math.max(0, Math.min(targetIndex, maxIndex));
-      const targetCard = testimonialCards[activeIndex];
-      if (!targetCard) return;
+      const silentSetScrollLeft = (targetLeft) => {
+        isRepositioning = true;
+        const prevBehavior = testimonialsTrack.style.scrollBehavior;
+        const prevSnap = testimonialsTrack.style.scrollSnapType;
+        testimonialsTrack.style.scrollBehavior = 'auto';
+        testimonialsTrack.style.scrollSnapType = 'none';
+        testimonialsTrack.scrollLeft = targetLeft;
+        void testimonialsTrack.offsetLeft;
+        testimonialsTrack.style.scrollBehavior = prevBehavior;
+        testimonialsTrack.style.scrollSnapType = prevSnap;
+        isRepositioning = false;
+      };
 
-      testimonialsTrack.scrollTo({
-        left: targetCard.offsetLeft,
-        behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
-      });
+      const updateDots = () => {
+        const dots = testimonialsDots.querySelectorAll('.testimonials-dot');
+        dots.forEach((dot, idx) => {
+          const active = idx === activeIndex;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', String(active));
+        });
+      };
 
-      updateDots();
-      updateButtons(maxIndex);
-    };
-
-    const syncFromScroll = () => {
-      scrollRaf = null;
-      const maxIndex = getMaxIndex();
-      const currentScroll = testimonialsTrack.scrollLeft;
-      let nearest = 0;
-      let smallestDiff = Infinity;
-
-      for (let i = 0; i <= maxIndex; i += 1) {
-        const diff = Math.abs(testimonialCards[i].offsetLeft - currentScroll);
-        if (diff < smallestDiff) {
-          smallestDiff = diff;
-          nearest = i;
+      const buildDots = () => {
+        testimonialsDots.innerHTML = '';
+        for (let i = 0; i < realCount; i += 1) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = i === activeIndex ? 'testimonials-dot is-active' : 'testimonials-dot';
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-selected', String(i === activeIndex));
+          dot.setAttribute('aria-label', `Show testimonials starting at ${i + 1}`);
+          dot.addEventListener('click', () => scrollToRealIndex(i));
+          testimonialsDots.appendChild(dot);
         }
-      }
+        testimonialsPrev.disabled = false;
+        testimonialsNext.disabled = false;
+      };
 
-      if (nearest !== activeIndex) {
-        activeIndex = nearest;
+      const normalizeLoopScroll = () => {
+        if (isRepositioning) return;
+        const { step, origin, span } = getMetrics();
+        if (span <= 0) return;
+
+        const current = testimonialsTrack.scrollLeft;
+        if (current >= origin + span - 2) {
+          silentSetScrollLeft(current - span);
+        } else if (current <= step - 2) {
+          silentSetScrollLeft(current + span);
+        }
+      };
+
+      const syncFromScroll = () => {
+        scrollRaf = null;
+        normalizeLoopScroll();
+        const { step, origin } = getMetrics();
+        if (step <= 0) return;
+        const rawIndex = Math.round((testimonialsTrack.scrollLeft - origin) / step);
+        const nextIndex = ((rawIndex % realCount) + realCount) % realCount;
+        if (nextIndex !== activeIndex) {
+          activeIndex = nextIndex;
+          updateDots();
+        }
+      };
+
+      const scrollToRealIndex = (targetIndex) => {
+        const { step, origin } = getMetrics();
+        activeIndex = ((targetIndex % realCount) + realCount) % realCount;
+        const targetLeft =
+          originalCards[activeIndex].offsetLeft > 0
+            ? originalCards[activeIndex].offsetLeft
+            : origin + activeIndex * step;
+
+        testimonialsTrack.scrollTo({
+          left: targetLeft,
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+        });
         updateDots();
-        updateButtons(maxIndex);
-      }
-    };
+      };
 
-    testimonialsPrev.addEventListener('click', () => scrollToCard(activeIndex - 1));
-    testimonialsNext.addEventListener('click', () => scrollToCard(activeIndex + 1));
+      const stepBy = (direction) => {
+        const { step, origin, span } = getMetrics();
+        if (span <= 0) return;
 
-    testimonialsTrack.addEventListener(
-      'scroll',
-      () => {
-        if (scrollRaf !== null) return;
-        scrollRaf = window.requestAnimationFrame(syncFromScroll);
-      },
-      { passive: true }
-    );
+        if (direction > 0 && testimonialsTrack.scrollLeft >= origin + span - step) {
+          silentSetScrollLeft(testimonialsTrack.scrollLeft - span);
+        } else if (direction < 0 && testimonialsTrack.scrollLeft <= step) {
+          silentSetScrollLeft(testimonialsTrack.scrollLeft + span);
+        }
 
-    testimonialsCarousel.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        scrollToCard(activeIndex - 1);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        scrollToCard(activeIndex + 1);
-      }
-    });
+        const targetLeft = testimonialsTrack.scrollLeft + direction * step;
+        activeIndex = (((activeIndex + direction) % realCount) + realCount) % realCount;
+        updateDots();
 
-    window.addEventListener('resize', () => {
-      const maxIndex = getMaxIndex();
-      if (activeIndex > maxIndex) {
-        activeIndex = maxIndex;
-      }
+        testimonialsTrack.scrollTo({
+          left: targetLeft,
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+        });
+
+        if (settleTimer !== null) {
+          window.clearTimeout(settleTimer);
+        }
+        settleTimer = window.setTimeout(() => {
+          settleTimer = null;
+          normalizeLoopScroll();
+        }, 360);
+      };
+
+      const resetToActiveOrigin = () => {
+        const { step, origin } = getMetrics();
+        const targetLeft =
+          originalCards[activeIndex].offsetLeft > 0
+            ? originalCards[activeIndex].offsetLeft
+            : origin + activeIndex * step;
+        silentSetScrollLeft(targetLeft);
+        updateDots();
+      };
+
+      testimonialsPrev.addEventListener('click', () => stepBy(-1));
+      testimonialsNext.addEventListener('click', () => stepBy(1));
+
+      testimonialsTrack.addEventListener(
+        'scroll',
+        () => {
+          if (scrollRaf !== null) return;
+          scrollRaf = window.requestAnimationFrame(syncFromScroll);
+        },
+        { passive: true }
+      );
+      testimonialsTrack.addEventListener('scrollend', normalizeLoopScroll, { passive: true });
+
+      testimonialsCarousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepBy(-1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepBy(1);
+        }
+      });
+
+      window.addEventListener('resize', resetToActiveOrigin);
+      window.addEventListener('load', resetToActiveOrigin);
+      window.addEventListener('torque:routechange', (event) => {
+        if (!event.detail || event.detail.route === 'home') {
+          window.requestAnimationFrame(resetToActiveOrigin);
+        }
+      });
+
       buildDots();
-    });
-
-    buildDots();
+      resetToActiveOrigin();
+    }
   }
 
   /* ========================================================================
@@ -1033,46 +1111,105 @@
   }
 
   /* ========================================================================
-     9. SEE IT FOR YOURSELF HORIZONTAL SCROLL ARROWS (DESKTOP)
+     9. SEE IT FOR YOURSELF INFINITE-LOOP CAROUSEL & DESKTOP ARROWS
      ======================================================================== */
-  const initSeeItArrows = () => {
+  const initSeeItCarousel = () => {
     const seeItGrid = document.getElementById('home-see-it-grid');
     const seeItPrev = document.getElementById('home-see-it-prev');
     const seeItNext = document.getElementById('home-see-it-next');
 
-    if (!seeItGrid || !seeItPrev || !seeItNext || seeItGrid.dataset.arrowsBound === 'true') {
+    if (!seeItGrid || seeItGrid.dataset.loopBound === 'true') {
       return;
     }
 
-    seeItGrid.dataset.arrowsBound = 'true';
+    const originalItems = Array.from(seeItGrid.querySelectorAll('.home-see-it-item'));
+    const realCount = originalItems.length;
+    if (realCount === 0) return;
+
+    seeItGrid.dataset.loopBound = 'true';
+    // Even clone count preserves :nth-child(odd) alternating card styling
+    const cloneCount = Math.min(4, realCount);
     const seeItReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let settleTimer = null;
+    let isRepositioning = false;
 
-    const getSeeItStep = () => {
+    const createClone = (item) => {
+      const clone = item.cloneNode(true);
+      clone.dataset.clone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      clone.querySelectorAll('video, a, button').forEach((el) => {
+        el.setAttribute('tabindex', '-1');
+      });
+      return clone;
+    };
+
+    const leadingFrag = document.createDocumentFragment();
+    for (let i = realCount - cloneCount; i < realCount; i += 1) {
+      leadingFrag.appendChild(createClone(originalItems[i]));
+    }
+    seeItGrid.insertBefore(leadingFrag, seeItGrid.firstChild);
+
+    const trailingFrag = document.createDocumentFragment();
+    for (let i = 0; i < cloneCount; i += 1) {
+      trailingFrag.appendChild(createClone(originalItems[i]));
+    }
+    seeItGrid.appendChild(trailingFrag);
+
+    const getSeeItMetrics = () => {
       const firstItem = seeItGrid.querySelector('.home-see-it-item');
       const styles = window.getComputedStyle(seeItGrid);
       const gap = Number.parseFloat(styles.columnGap || styles.gap) || 14;
       const itemWidth = firstItem ? firstItem.getBoundingClientRect().width || 200 : 200;
-      return Math.round(itemWidth + gap);
+      const step = Math.round(itemWidth + gap);
+      const origin = cloneCount * step;
+      const span = realCount * step;
+      return { step, origin, span };
     };
 
-    const updateSeeItArrows = () => {
-      const maxScroll = Math.max(0, seeItGrid.scrollWidth - seeItGrid.clientWidth);
-      const currentLeft = seeItGrid.scrollLeft;
-      seeItPrev.disabled = currentLeft <= 2;
-      seeItNext.disabled = maxScroll <= 2 || currentLeft >= maxScroll - 2;
+    const silentSetScrollLeft = (targetLeft) => {
+      isRepositioning = true;
+      const prevBehavior = seeItGrid.style.scrollBehavior;
+      const prevSnap = seeItGrid.style.scrollSnapType;
+      seeItGrid.style.scrollBehavior = 'auto';
+      seeItGrid.style.scrollSnapType = 'none';
+      seeItGrid.scrollLeft = targetLeft;
+      void seeItGrid.offsetLeft;
+      seeItGrid.style.scrollBehavior = prevBehavior;
+      seeItGrid.style.scrollSnapType = prevSnap;
+      isRepositioning = false;
+    };
+
+    const normalizeSeeItScroll = () => {
+      if (isRepositioning) return;
+      const { step, origin, span } = getSeeItMetrics();
+      if (span <= 0) return;
+
+      const current = seeItGrid.scrollLeft;
+      if (current >= origin + span - 2) {
+        silentSetScrollLeft(current - span);
+      } else if (current <= step - 2) {
+        silentSetScrollLeft(current + span);
+      }
+    };
+
+    const resetSeeItOrigin = () => {
+      const { origin } = getSeeItMetrics();
+      silentSetScrollLeft(origin);
     };
 
     const scrollSeeItBy = (direction) => {
-      const maxScroll = Math.max(0, seeItGrid.scrollWidth - seeItGrid.clientWidth);
-      if (maxScroll <= 0) {
-        updateSeeItArrows();
-        return;
+      const { step, origin, span } = getSeeItMetrics();
+      if (span <= 0) return;
+
+      // Normalize if already near a clone boundary before starting smooth scroll
+      if (direction > 0 && seeItGrid.scrollLeft >= origin + span - step) {
+        silentSetScrollLeft(seeItGrid.scrollLeft - span);
+      } else if (direction < 0 && seeItGrid.scrollLeft <= step) {
+        silentSetScrollLeft(seeItGrid.scrollLeft + span);
       }
 
-      const step = getSeeItStep();
-      const targetLeft = Math.max(0, Math.min(maxScroll, seeItGrid.scrollLeft + direction * step));
-
+      const targetLeft = seeItGrid.scrollLeft + direction * step;
       if (typeof seeItGrid.scrollTo === 'function') {
         seeItGrid.scrollTo({
           left: targetLeft,
@@ -1082,54 +1219,161 @@
         seeItGrid.scrollLeft = targetLeft;
       }
 
-      seeItPrev.disabled = targetLeft <= 2;
-      seeItNext.disabled = targetLeft >= maxScroll - 2;
+      if (settleTimer !== null) {
+        window.clearTimeout(settleTimer);
+      }
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        normalizeSeeItScroll();
+      }, 360);
+    };
+
+    if (seeItPrev) {
+      seeItPrev.disabled = false;
+      seeItPrev.addEventListener('click', () => scrollSeeItBy(-1));
+    }
+    if (seeItNext) {
+      seeItNext.disabled = false;
+      seeItNext.addEventListener('click', () => scrollSeeItBy(1));
+    }
+
+    // Pause any other playing video in the carousel when a video starts playing
+    seeItGrid.addEventListener(
+      'play',
+      (event) => {
+        const activeVideo = event.target;
+        if (!activeVideo || activeVideo.tagName !== 'VIDEO') return;
+        seeItGrid.querySelectorAll('video').forEach((video) => {
+          if (video !== activeVideo && !video.paused) {
+            video.pause();
+          }
+        });
+      },
+      true
+    );
+
+    seeItGrid.addEventListener('scroll', normalizeSeeItScroll, { passive: true });
+    seeItGrid.addEventListener('scrollend', normalizeSeeItScroll, { passive: true });
+    window.addEventListener('resize', resetSeeItOrigin);
+    window.addEventListener('load', resetSeeItOrigin);
+    window.addEventListener('torque:routechange', (event) => {
+      if (!event.detail || event.detail.route === 'home') {
+        window.requestAnimationFrame(resetSeeItOrigin);
+      }
+    });
+
+    resetSeeItOrigin();
+  };
+
+  initSeeItCarousel();
+
+  /* ========================================================================
+     10. HOME REVIEW INFINITE-LOOP SLIDER (MATCHING BEFIT 7.5S INTERVAL)
+     ======================================================================== */
+  const initReviewCarousel = () => {
+    const reviewTrack = document.getElementById('home-review-track');
+    if (!reviewTrack || reviewTrack.dataset.loopBound === 'true') {
+      return;
+    }
+
+    const originalSlides = Array.from(reviewTrack.querySelectorAll('.home-review-slide'));
+    const realCount = originalSlides.length;
+    if (realCount === 0) return;
+
+    reviewTrack.dataset.loopBound = 'true';
+    const cloneCount = Math.min(2, realCount);
+    const reviewReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reviewTimer = null;
+    let settleTimer = null;
+    let isRepositioning = false;
+
+    const createReviewClone = (slide) => {
+      const clone = slide.cloneNode(true);
+      clone.dataset.clone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      return clone;
+    };
+
+    const leadingFrag = document.createDocumentFragment();
+    for (let i = realCount - cloneCount; i < realCount; i += 1) {
+      leadingFrag.appendChild(createReviewClone(originalSlides[i]));
+    }
+    reviewTrack.insertBefore(leadingFrag, reviewTrack.firstChild);
+
+    const trailingFrag = document.createDocumentFragment();
+    for (let i = 0; i < cloneCount; i += 1) {
+      trailingFrag.appendChild(createReviewClone(originalSlides[i]));
+    }
+    reviewTrack.appendChild(trailingFrag);
+
+    const getReviewMetrics = () => {
+      const firstSlide = reviewTrack.querySelector('.home-review-slide');
+      const styles = window.getComputedStyle(reviewTrack);
+      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 20;
+      const slideWidth = firstSlide ? firstSlide.getBoundingClientRect().width || 280 : 280;
+      const step = slideWidth + gap;
+      const origin = cloneCount * step;
+      const span = realCount * step;
+      return { step, origin, span };
+    };
+
+    const silentSetReviewLeft = (targetLeft) => {
+      isRepositioning = true;
+      const prevBehavior = reviewTrack.style.scrollBehavior;
+      const prevSnap = reviewTrack.style.scrollSnapType;
+      reviewTrack.style.scrollBehavior = 'auto';
+      reviewTrack.style.scrollSnapType = 'none';
+      reviewTrack.scrollLeft = targetLeft;
+      void reviewTrack.offsetLeft;
+      reviewTrack.style.scrollBehavior = prevBehavior;
+      reviewTrack.style.scrollSnapType = prevSnap;
+      isRepositioning = false;
+    };
+
+    const normalizeReviewScroll = () => {
+      if (isRepositioning) return;
+      const { step, origin, span } = getReviewMetrics();
+      if (span <= 0) return;
+
+      const current = reviewTrack.scrollLeft;
+      if (current >= origin + span - 2) {
+        silentSetReviewLeft(current - span);
+      } else if (current <= step - 2) {
+        silentSetReviewLeft(current + span);
+      }
+    };
+
+    const resetReviewOrigin = () => {
+      const { origin } = getReviewMetrics();
+      silentSetReviewLeft(origin);
+    };
+
+    const advanceReviewSlider = () => {
+      const { step, origin, span } = getReviewMetrics();
+      if (span <= 0) return;
+
+      if (reviewTrack.scrollLeft >= origin + span - step) {
+        silentSetReviewLeft(reviewTrack.scrollLeft - span);
+      }
+
+      const targetLeft = reviewTrack.scrollLeft + step;
+      if (typeof reviewTrack.scrollTo === 'function') {
+        reviewTrack.scrollTo({
+          left: targetLeft,
+          behavior: reviewReducedMotion.matches ? 'auto' : 'smooth',
+        });
+      } else {
+        reviewTrack.scrollLeft = targetLeft;
+      }
 
       if (settleTimer !== null) {
         window.clearTimeout(settleTimer);
       }
       settleTimer = window.setTimeout(() => {
         settleTimer = null;
-        updateSeeItArrows();
-      }, 360);
-    };
-
-    seeItPrev.addEventListener('click', () => scrollSeeItBy(-1));
-    seeItNext.addEventListener('click', () => scrollSeeItBy(1));
-
-    seeItGrid.addEventListener('scroll', updateSeeItArrows, { passive: true });
-    seeItGrid.addEventListener('scrollend', updateSeeItArrows, { passive: true });
-    window.addEventListener('resize', updateSeeItArrows);
-    window.addEventListener('load', updateSeeItArrows);
-    window.addEventListener('torque:routechange', () => {
-      window.requestAnimationFrame(updateSeeItArrows);
-    });
-
-    updateSeeItArrows();
-  };
-
-  initSeeItArrows();
-
-  /* ========================================================================
-     10. HOME REVIEW SLIDER AUTO-ADVANCE (MATCHING BEFIT 7.5S INTERVAL)
-     ======================================================================== */
-  const reviewTrack = document.getElementById('home-review-track');
-  if (reviewTrack) {
-    const reviewReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let reviewTimer = null;
-
-    const advanceReviewSlider = () => {
-      const maxScroll = Math.max(0, reviewTrack.scrollWidth - reviewTrack.clientWidth);
-      if (maxScroll <= 2) return;
-      const firstSlide = reviewTrack.querySelector('.home-review-slide');
-      const styles = window.getComputedStyle(reviewTrack);
-      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 20;
-      const step = firstSlide ? firstSlide.getBoundingClientRect().width + gap : 300;
-      const nextLeft = reviewTrack.scrollLeft >= maxScroll - 4 ? 0 : Math.min(maxScroll, reviewTrack.scrollLeft + step);
-      reviewTrack.scrollTo({
-        left: nextLeft,
-        behavior: reviewReducedMotion.matches ? 'auto' : 'smooth',
-      });
+        normalizeReviewScroll();
+      }, 420);
     };
 
     const startReviewAutoplay = () => {
@@ -1144,6 +1388,16 @@
       }
     };
 
+    reviewTrack.addEventListener('scroll', normalizeReviewScroll, { passive: true });
+    reviewTrack.addEventListener('scrollend', normalizeReviewScroll, { passive: true });
+    window.addEventListener('resize', resetReviewOrigin);
+    window.addEventListener('load', resetReviewOrigin);
+    window.addEventListener('torque:routechange', (event) => {
+      if (!event.detail || event.detail.route === 'home') {
+        window.requestAnimationFrame(resetReviewOrigin);
+      }
+    });
+
     reviewTrack.addEventListener('mouseenter', stopReviewAutoplay);
     reviewTrack.addEventListener('mouseleave', startReviewAutoplay);
     reviewTrack.addEventListener('focusin', stopReviewAutoplay);
@@ -1151,8 +1405,11 @@
     reviewTrack.addEventListener('touchstart', stopReviewAutoplay, { passive: true });
     reviewTrack.addEventListener('touchend', startReviewAutoplay, { passive: true });
 
+    resetReviewOrigin();
     startReviewAutoplay();
-  }
+  };
+
+  initReviewCarousel();
 
   /* ========================================================================
      11. HOME FAQ ACCORDION
