@@ -1997,11 +1997,16 @@ section[id] {
    4. SERVICES SECTION
    ========================================================================== */
 .services {
-  background-color: var(--color-surface-cool);
-  color: var(--color-text-primary);
-  padding-block: clamp(5rem, 9vw, 8.5rem);
-  border-bottom: var(--border-thin) solid var(--color-border-light);
+  background-color: #061021;
+  color: var(--color-white);
+  padding-top: clamp(5rem, 9vw, 8.5rem);
+  padding-bottom: 0;
+  border-bottom: var(--border-thin) solid var(--color-border-dark);
   overflow-x: clip;
+}
+
+.services .eyebrow-text {
+  color: var(--color-text-inverse-muted);
 }
 
 .services-header {
@@ -2009,7 +2014,7 @@ section[id] {
   grid-template-columns: 1fr;
   gap: var(--space-6);
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  border-bottom: var(--border-thin) solid var(--color-border-strong);
+  border-bottom: var(--border-thin) solid var(--color-border-dark);
 }
 
 .services-header-left,
@@ -2024,7 +2029,7 @@ section[id] {
   line-height: 0.95;
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
-  color: var(--color-navy-primary);
+  color: var(--color-white);
   max-width: 14ch;
 }
 
@@ -2040,14 +2045,14 @@ section[id] {
   font-size: clamp(1.375rem, 2vw, 1.75rem);
   font-weight: 700;
   line-height: 1.18;
-  color: var(--color-navy-primary);
+  color: var(--color-white);
   max-width: 34ch;
 }
 
 .services-intro-copy {
   font-size: var(--text-body);
   line-height: 1.7;
-  color: var(--color-text-muted);
+  color: var(--color-text-inverse-muted);
   max-width: 50ch;
 }
 
@@ -2066,13 +2071,13 @@ section[id] {
 .service-list {
   display: flex;
   flex-direction: column;
-  background-color: var(--color-white);
-  border: var(--border-thin) solid var(--color-border-light);
-  border-top: 3px solid var(--color-navy-primary);
+  background-color: var(--color-navy-primary);
+  border: var(--border-thin) solid var(--color-border-dark);
+  border-top: 3px solid var(--color-orange-primary);
 }
 
 .service-item {
-  border-bottom: var(--border-thin) solid var(--color-border-light);
+  border-bottom: var(--border-thin) solid var(--color-border-dark);
 }
 
 .service-item:last-child {
@@ -2095,11 +2100,11 @@ section[id] {
 }
 
 .service-button:hover {
-  background-color: var(--color-offwhite);
+  background-color: var(--color-navy-secondary);
 }
 
 .service-button.is-active {
-  background-color: var(--color-surface-subtle);
+  background-color: rgba(232, 75, 18, 0.14);
   border-left-color: var(--color-orange-primary);
 }
 
@@ -2109,7 +2114,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.05em;
   line-height: 1.1;
-  color: var(--color-text-muted);
+  color: var(--color-text-inverse-muted);
   transition: color var(--transition-fast);
 }
 
@@ -2132,13 +2137,13 @@ section[id] {
   line-height: 1.08;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--color-navy-primary);
+  color: var(--color-white);
 }
 
 .service-desc {
   font-size: var(--text-sm);
   line-height: 1.65;
-  color: var(--color-text-muted);
+  color: var(--color-text-inverse-muted);
   max-width: 54ch;
 }
 
@@ -2168,7 +2173,7 @@ section[id] {
   flex-direction: column;
   width: 100%;
   background-color: var(--color-navy-primary);
-  border: var(--border-thin) solid var(--color-navy-primary);
+  border: var(--border-thin) solid var(--color-border-dark);
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
@@ -2253,6 +2258,118 @@ section[id] {
     aspect-ratio: auto;
     flex: 1;
     min-height: 0;
+  }
+}
+
+.services-highlights-band {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+  background-color: #ffffff;
+  color: #061021;
+  border-top: var(--border-thin) solid var(--color-border-light);
+}
+
+.services-highlights-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.services-highlights-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-orange-primary);
+}
+
+.services-highlights-title {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: #061021;
+}
+
+.services-highlights-grid {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.services-highlight-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background-color: var(--color-offwhite);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-highlight-card:hover {
+    border-color: var(--color-orange-primary);
+    transform: translateY(-2px);
+  }
+}
+
+.services-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background-color: var(--color-orange-tint);
+  border: 1px solid rgba(232, 75, 18, 0.28);
+  color: var(--color-orange-primary);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.services-highlight-title {
+  margin: 1.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #061021;
+}
+
+.services-highlight-desc {
+  margin: 0.65rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.services-highlights-cta {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .services-highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-highlights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
