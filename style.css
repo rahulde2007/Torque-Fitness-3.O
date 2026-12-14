@@ -231,12 +231,13 @@ section[id] {
   top: var(--space-4);
 }
 
-/* Reusable Button (Standardized to READ MORE design) */
+/* Reusable Button (Standardized to BEFIT .btn dimensions) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-height: 43px;
   padding: 10px 30px 10px 28px;
   border: 0;
   border-radius: 0;
@@ -245,8 +246,9 @@ section[id] {
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.35;
   letter-spacing: 0.04em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -270,22 +272,34 @@ section[id] {
   transform: scale(0.98);
 }
 
-.btn--sm {
-  min-height: var(--btn-height-sm);
-  padding: 8px 24px 8px 22px;
-  font-size: 14px;
-}
-
-.btn--md {
-  min-height: var(--btn-height-md);
-  padding: 10px 28px 10px 26px;
-  font-size: 16px;
-}
-
+.btn--sm,
+.btn--md,
 .btn--lg {
-  min-height: var(--btn-height-lg);
+  min-height: 43px;
   padding: 10px 30px 10px 28px;
   font-size: 17px;
+}
+
+@media (max-width: 991px) {
+  .btn,
+  .btn--sm,
+  .btn--md,
+  .btn--lg {
+    min-height: 38px;
+    padding: 8.8px 26.4px 8.8px 24.64px;
+    font-size: 14.96px;
+  }
+}
+
+@media (max-width: 450px) {
+  .btn,
+  .btn--sm,
+  .btn--md,
+  .btn--lg {
+    min-height: 34.4px;
+    padding: 8px 24px 8px 22.4px;
+    font-size: 13.6px;
+  }
 }
 
 .btn--full {
@@ -3060,19 +3074,37 @@ section[id] {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 44px;
+  min-height: 43px;
   padding: 10px 30px 10px 28px;
   border: 0;
   border-radius: 0;
   background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
   letter-spacing: 0.04em;
+  text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   transition: transform 0.2s linear;
+}
+
+@media (max-width: 991px) {
+  .plan-cta-pill {
+    min-height: 38px;
+    padding: 8.8px 26.4px 8.8px 24.64px;
+    font-size: 14.96px;
+  }
+}
+
+@media (max-width: 450px) {
+  .plan-cta-pill {
+    min-height: 34.4px;
+    padding: 8px 24px 8px 22.4px;
+    font-size: 13.6px;
+  }
 }
 
 .plan-card:hover .plan-cta-pill,
@@ -3519,6 +3551,7 @@ section[id] {
 
 .contact-submit-btn {
   width: 100%;
+  min-height: 43px;
   margin-top: 0.25rem;
   padding: 10px 30px 10px 28px;
   border: 0;
@@ -3528,10 +3561,28 @@ section[id] {
   font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
   letter-spacing: 0.04em;
+  text-align: center;
   text-transform: uppercase;
   cursor: pointer;
   transition: transform 0.2s linear;
+}
+
+@media (max-width: 991px) {
+  .contact-submit-btn {
+    min-height: 38px;
+    padding: 8.8px 26.4px 8.8px 24.64px;
+    font-size: 14.96px;
+  }
+}
+
+@media (max-width: 450px) {
+  .contact-submit-btn {
+    min-height: 34.4px;
+    padding: 8px 24px 8px 22.4px;
+    font-size: 13.6px;
+  }
 }
 
 .contact-submit-btn:hover:not(:disabled),
@@ -4171,12 +4222,16 @@ section[id] {
 
 .home-about-btn {
   display: inline-block;
+  min-height: 43px;
   margin-top: 16px;
   padding: 10px 30px 10px 28px;
   background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
   color: var(--color-white);
+  font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -4220,6 +4275,12 @@ section[id] {
 
   .home-about-box h3 {
     font-size: 16px;
+  }
+
+  .home-about-btn {
+    min-height: 38px;
+    padding: 8.8px 26.4px 8.8px 24.64px;
+    font-size: 14.96px;
   }
 }
 
@@ -4280,6 +4341,12 @@ section[id] {
 
   .home-about-box h3 {
     font-size: 15.5px;
+  }
+
+  .home-about-btn {
+    min-height: 34.4px;
+    padding: 8px 24px 8px 22.4px;
+    font-size: 13.6px;
   }
 }
 
@@ -4393,13 +4460,17 @@ section[id] {
 
 .home-features-btn {
   display: inline-block;
+  min-height: 43px;
   margin-top: 10px;
   padding: 10px 30px 10px 28px;
   background: linear-gradient(130deg, #e84b12 93%, transparent 90%);
   color: #ffffff;
   cursor: pointer;
+  font-family: var(--font-body);
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -4763,8 +4834,6 @@ section[id] {
 
 .home-pricing-information .btn {
   margin-top: auto;
-  padding: 8px 20px 8px 18px;
-  font-size: 13px;
 }
 
 .home-pricing-plans {
@@ -4844,8 +4913,6 @@ section[id] {
 .home-pricing-plan .btn {
   margin-top: auto;
   align-self: center;
-  padding: 8px 20px 8px 18px;
-  font-size: 13px;
 }
 
 @media (max-width: 1023px) {
@@ -4862,8 +4929,6 @@ section[id] {
   .home-pricing-information .btn,
   .home-pricing-plan .btn {
     margin-top: 10px;
-    padding: 9px 24px 9px 22px;
-    font-size: 14px;
   }
 }
 
