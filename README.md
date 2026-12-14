@@ -11,7 +11,6 @@ Official static website for **TORQUE FITNESS 3.0** — a modern, air-conditioned
 [![JavaScript](https://img.shields.io/badge/JavaScript-yellow?logo=javascript&logoColor=222)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
 </div>
----
 
 ## About the Project
 
