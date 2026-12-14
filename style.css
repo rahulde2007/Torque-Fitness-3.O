@@ -4670,6 +4670,270 @@ section[id] {
 }
 
 /* ==========================================================================
+   HOME PRICING PLANS SECTION (BEFIT Reference Layout)
+   ========================================================================== */
+.home-pricing {
+  background-color: var(--color-navy-deep);
+  color: var(--color-white);
+  padding: 40px clamp(16px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.1vw, 14px);
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.home-pricing-heading {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 0 0 16px;
+  position: relative;
+}
+
+.home-pricing-heading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 1px;
+  width: 100%;
+  background: #aaa;
+  z-index: -1;
+}
+
+.home-pricing-heading span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e84b12;
+  background: #061021;
+  padding: 5px 15px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+
+.home-pricing-information {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 12px;
+  min-width: 0;
+  background-color: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.home-pricing-information span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-orange-primary);
+}
+
+.home-pricing-information h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 700;
+  line-height: 1.12;
+  padding-top: 4px;
+  color: var(--color-white);
+}
+
+.home-pricing-information p {
+  margin: 0;
+  line-height: 1.55;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--color-text-inverse-muted);
+}
+
+.home-pricing-information p i {
+  padding-right: 8px;
+  color: var(--color-orange-primary);
+}
+
+.home-pricing-information .btn {
+  margin-top: auto;
+  padding: 8px 20px 8px 18px;
+  font-size: 13px;
+}
+
+.home-pricing-plans {
+  display: contents;
+}
+
+.home-pricing-plan {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  padding: 14px 12px;
+  min-width: 0;
+  background-color: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.home-pricing-plan.basic {
+  background-color: var(--color-navy-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 88% 100%, 0 100%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-pricing-information:hover,
+  .home-pricing-plan:hover {
+    background-color: #000000;
+  }
+}
+
+.home-pricing-information:active,
+.home-pricing-plan:active {
+  background-color: #000000;
+}
+
+.home-pricing-plan h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  color: var(--color-white);
+}
+
+.home-pricing-cadence {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-orange-primary);
+  margin-bottom: 4px;
+}
+
+.home-pricing-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-white);
+  padding: 4px 0;
+}
+
+.home-pricing-list {
+  padding: 6px 0 10px;
+}
+
+.home-pricing-list p {
+  margin: 0;
+  line-height: 1.55;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--color-text-inverse-muted);
+}
+
+.home-pricing-list p i {
+  padding-right: 8px;
+  color: var(--color-orange-primary);
+}
+
+.home-pricing-plan .btn {
+  margin-top: auto;
+  align-self: center;
+  padding: 8px 20px 8px 18px;
+  font-size: 13px;
+}
+
+@media (max-width: 1023px) {
+  .home-pricing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px 24px;
+    gap: 14px;
+  }
+
+  .home-pricing-information {
+    grid-column: 1 / -1;
+  }
+
+  .home-pricing-information .btn,
+  .home-pricing-plan .btn {
+    margin-top: 10px;
+    padding: 9px 24px 9px 22px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 991px) {
+  .home-pricing-heading {
+    margin-bottom: 12px;
+  }
+
+  .home-pricing-heading span {
+    font-size: 26.4px;
+    padding: 4.4px 13.2px;
+    border-radius: 4.4px;
+  }
+
+  .home-pricing-information span {
+    font-size: 15px;
+  }
+
+  .home-pricing-information h3 {
+    font-size: 26px;
+  }
+
+  .home-pricing-information p,
+  .home-pricing-list p {
+    font-size: 13px;
+    padding: 4px 0;
+  }
+
+  .home-pricing-plan {
+    padding: 14px;
+  }
+
+  .home-pricing-plan h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-pricing {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 28px 16px;
+    gap: 14px;
+  }
+
+  .home-pricing-information {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 450px) {
+  .home-pricing-heading span {
+    font-size: 24px;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .home-pricing-information h3 {
+    font-size: 24px;
+  }
+
+  .home-pricing-plan {
+    padding: 14px 12px;
+  }
+
+  .home-pricing-plan h3 {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
