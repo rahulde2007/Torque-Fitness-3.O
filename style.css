@@ -770,7 +770,13 @@ section[id] {
   background-color: var(--color-navy-secondary);
 }
 
-.menu-toggle svg[hidden] {
+.menu-toggle img {
+  display: block;
+  width: 1.5rem;
+  height: auto;
+}
+
+.menu-toggle [hidden] {
   display: none;
 }
 
