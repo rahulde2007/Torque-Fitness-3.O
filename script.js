@@ -11,9 +11,11 @@
   const menuIconClose = document.getElementById('menu-icon-close');
 
   if (header && menuToggle && mobileDrawer) {
+    const navReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isMenuOpen = false;
     let lastSolidState = null;
     let headerRaf = null;
+    let drawerCloseTimer = null;
 
     const updateHeaderState = () => {
       headerRaf = null;
@@ -27,7 +29,29 @@
 
     const setMenuOpen = (open) => {
       isMenuOpen = open;
-      mobileDrawer.hidden = !open;
+      if (drawerCloseTimer !== null) {
+        window.clearTimeout(drawerCloseTimer);
+        drawerCloseTimer = null;
+      }
+
+      if (open) {
+        mobileDrawer.hidden = false;
+        void mobileDrawer.offsetHeight;
+        mobileDrawer.classList.add('is-open');
+      } else {
+        mobileDrawer.classList.remove('is-open');
+        if (navReducedMotion.matches) {
+          mobileDrawer.hidden = true;
+        } else {
+          drawerCloseTimer = window.setTimeout(() => {
+            drawerCloseTimer = null;
+            if (!isMenuOpen) {
+              mobileDrawer.hidden = true;
+            }
+          }, 290);
+        }
+      }
+
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 
@@ -38,6 +62,20 @@
 
       updateHeaderState();
     };
+
+    mobileDrawer.addEventListener('transitionend', (event) => {
+      if (
+        event.target === mobileDrawer &&
+        event.propertyName === 'grid-template-rows' &&
+        !isMenuOpen
+      ) {
+        if (drawerCloseTimer !== null) {
+          window.clearTimeout(drawerCloseTimer);
+          drawerCloseTimer = null;
+        }
+        mobileDrawer.hidden = true;
+      }
+    });
 
     menuToggle.addEventListener('click', () => {
       setMenuOpen(!isMenuOpen);
