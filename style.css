@@ -4910,6 +4910,12 @@ section[id] {
 
   .home-pricing-information {
     grid-column: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .home-pricing-information .btn {
+    align-self: center;
   }
 }
 
@@ -4930,6 +4936,86 @@ section[id] {
 
   .home-pricing-plan h3 {
     font-size: 19px;
+  }
+}
+
+/* ==========================================================================
+   HOME JOIN US NOW BANNER SECTION (BEFIT Reference Layout)
+   ========================================================================== */
+.home-banner {
+  background-color: #061021;
+  color: var(--color-white);
+  padding: 50px 9%;
+  text-align: center;
+  overflow-x: clip;
+}
+
+.home-banner span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-inverse-muted);
+}
+
+.home-banner h3 {
+  margin: 0;
+  padding-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: #e84b12;
+}
+
+.home-banner p {
+  margin: 12px auto;
+  max-width: 600px;
+  font-size: 15px;
+  color: #ffffff;
+  line-height: 1.85;
+}
+
+.home-banner .btn {
+  margin-top: 10px;
+}
+
+@media (max-width: 991px) {
+  .home-banner {
+    padding: 32px 24px;
+  }
+
+  .home-banner span {
+    font-size: 14px;
+  }
+
+  .home-banner h3 {
+    font-size: 36px;
+  }
+
+  .home-banner p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 450px) {
+  .home-banner {
+    padding: 28px 16px;
+  }
+
+  .home-banner span {
+    font-size: 13px;
+  }
+
+  .home-banner h3 {
+    font-size: 32px;
+  }
+
+  .home-banner p {
+    font-size: 13.5px;
   }
 }
 
