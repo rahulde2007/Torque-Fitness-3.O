@@ -920,7 +920,7 @@ section[id] {
   flex-direction: column;
   justify-content: center;
   background-color: var(--color-navy-deep);
-  background-image: url('assets/Hero-mobile.webp');
+  background-image: url('assets/Hero.webp');
   background-size: cover;
   background-repeat: no-repeat;
   background-position: 58% 20%;
@@ -5665,6 +5665,79 @@ section[id] {
 
   .home-see-it-card {
     padding: 10px 8px;
+  }
+}
+
+/* ==========================================================================
+   HOME COMPACT CTA BANNER
+   ========================================================================== */
+.home-cta-banner {
+  background-color: #061021;
+  color: #ffffff;
+  padding: 36px 9%;
+  border-top: var(--border-thin) solid var(--color-border-dark);
+  border-bottom: var(--border-thin) solid var(--color-border-dark);
+  text-align: center;
+  overflow-x: clip;
+}
+
+.home-cta-banner-inner {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.home-cta-label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #e84b12;
+}
+
+.home-cta-title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.home-cta-desc {
+  margin: 10px auto 0;
+  max-width: 60ch;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--color-text-inverse-muted);
+}
+
+.home-cta-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (max-width: 991px) {
+  .home-cta-banner {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .home-cta-banner {
+    padding: 26px 16px;
+  }
+
+  .home-cta-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
   }
 }
 
