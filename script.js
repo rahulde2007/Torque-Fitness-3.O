@@ -1031,4 +1031,82 @@
     mobileFooterQuery.addEventListener('change', syncFooterConnectPlacement);
     syncFooterConnectPlacement();
   }
+
+  /* ========================================================================
+     9. SEE IT FOR YOURSELF HORIZONTAL SCROLL ARROWS (DESKTOP)
+     ======================================================================== */
+  const initSeeItArrows = () => {
+    const seeItGrid = document.getElementById('home-see-it-grid');
+    const seeItPrev = document.getElementById('home-see-it-prev');
+    const seeItNext = document.getElementById('home-see-it-next');
+
+    if (!seeItGrid || !seeItPrev || !seeItNext || seeItGrid.dataset.arrowsBound === 'true') {
+      return;
+    }
+
+    seeItGrid.dataset.arrowsBound = 'true';
+    const seeItReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let settleTimer = null;
+
+    const getSeeItStep = () => {
+      const firstItem = seeItGrid.querySelector('.home-see-it-item');
+      const styles = window.getComputedStyle(seeItGrid);
+      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 14;
+      const itemWidth = firstItem ? firstItem.getBoundingClientRect().width || 200 : 200;
+      return Math.round(itemWidth + gap);
+    };
+
+    const updateSeeItArrows = () => {
+      const maxScroll = Math.max(0, seeItGrid.scrollWidth - seeItGrid.clientWidth);
+      const currentLeft = seeItGrid.scrollLeft;
+      seeItPrev.disabled = currentLeft <= 2;
+      seeItNext.disabled = maxScroll <= 2 || currentLeft >= maxScroll - 2;
+    };
+
+    const scrollSeeItBy = (direction) => {
+      const maxScroll = Math.max(0, seeItGrid.scrollWidth - seeItGrid.clientWidth);
+      if (maxScroll <= 0) {
+        updateSeeItArrows();
+        return;
+      }
+
+      const step = getSeeItStep();
+      const targetLeft = Math.max(0, Math.min(maxScroll, seeItGrid.scrollLeft + direction * step));
+
+      if (typeof seeItGrid.scrollTo === 'function') {
+        seeItGrid.scrollTo({
+          left: targetLeft,
+          behavior: seeItReducedMotion.matches ? 'auto' : 'smooth',
+        });
+      } else {
+        seeItGrid.scrollLeft = targetLeft;
+      }
+
+      seeItPrev.disabled = targetLeft <= 2;
+      seeItNext.disabled = targetLeft >= maxScroll - 2;
+
+      if (settleTimer !== null) {
+        window.clearTimeout(settleTimer);
+      }
+      settleTimer = window.setTimeout(() => {
+        settleTimer = null;
+        updateSeeItArrows();
+      }, 360);
+    };
+
+    seeItPrev.addEventListener('click', () => scrollSeeItBy(-1));
+    seeItNext.addEventListener('click', () => scrollSeeItBy(1));
+
+    seeItGrid.addEventListener('scroll', updateSeeItArrows, { passive: true });
+    seeItGrid.addEventListener('scrollend', updateSeeItArrows, { passive: true });
+    window.addEventListener('resize', updateSeeItArrows);
+    window.addEventListener('load', updateSeeItArrows);
+    window.addEventListener('torque:routechange', () => {
+      window.requestAnimationFrame(updateSeeItArrows);
+    });
+
+    updateSeeItArrows();
+  };
+
+  initSeeItArrows();
 })();
