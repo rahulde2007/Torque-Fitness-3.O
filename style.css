@@ -4611,6 +4611,11 @@ section[id] {
 
 .home-reasons-cta {
   margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
 }
 
 @media (max-width: 1000px) {
@@ -4625,10 +4630,6 @@ section[id] {
   .home-reasons-grid {
     row-gap: 3.5rem;
     column-gap: 2.5rem;
-  }
-
-  .home-reasons-cta {
-    text-align: center;
   }
 }
 
