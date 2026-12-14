@@ -5103,6 +5103,209 @@ section[id] {
 }
 
 /* ==========================================================================
+   HOME TESTIMONIALS REVIEW SECTION (BEFIT Reference Layout)
+   ========================================================================== */
+.home-review {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 50px 9%;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: clip;
+}
+
+.home-review-information {
+  flex: 0 0 38%;
+  min-width: 0;
+  text-align: left;
+}
+
+.home-review-information span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e84b12;
+}
+
+.home-review-information h3 {
+  margin: 0;
+  padding-top: 10px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.home-review-information p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2;
+  color: #aaaaaa;
+  padding: 10px 0;
+}
+
+.home-review-information .btn {
+  margin-top: 10px;
+}
+
+.home-review-slider {
+  flex: 1 1 60%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.home-review-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.home-review-track::-webkit-scrollbar {
+  display: none;
+}
+
+.home-review-slide {
+  flex: 0 0 calc((100% - 20px) / 2);
+  scroll-snap-align: start;
+  background: linear-gradient(130deg, #111111 93%, transparent 90%);
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.home-review-slide p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 2;
+  color: #aaaaaa;
+}
+
+.home-review-user {
+  display: flex;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.home-review-user img {
+  height: 50px;
+  width: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.home-review-user-info {
+  min-width: 0;
+}
+
+.home-review-user-info h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.home-review-user-info span {
+  color: #e84b12;
+  font-size: 15px;
+}
+
+.home-review-user i {
+  font-size: 50px;
+  margin-left: auto;
+  margin-right: 20px;
+  color: #e84b12;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+  .home-review {
+    flex-wrap: wrap;
+    padding: 32px 24px;
+  }
+
+  .home-review-information,
+  .home-review-slider {
+    flex: 1 1 100%;
+  }
+
+  .home-review-information span {
+    font-size: 17.6px;
+  }
+
+  .home-review-information h3 {
+    font-size: 26.4px;
+  }
+
+  .home-review-information p,
+  .home-review-slide p,
+  .home-review-user-info span {
+    font-size: 13.5px;
+  }
+
+  .home-review-slide {
+    padding: 18px 24px;
+  }
+
+  .home-review-user-info h3 {
+    font-size: 18px;
+  }
+
+  .home-review-user i {
+    font-size: 44px;
+    margin-right: 14px;
+  }
+}
+
+@media (max-width: 599px) {
+  .home-review-slide {
+    flex: 0 0 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .home-review {
+    padding: 28px 16px;
+  }
+
+  .home-review-information span {
+    font-size: 16px;
+  }
+
+  .home-review-information h3 {
+    font-size: 24px;
+  }
+
+  .home-review-slide {
+    padding: 16px 20px;
+  }
+
+  .home-review-user i {
+    font-size: 38px;
+    margin-right: 10px;
+  }
+}
+
+/* ==========================================================================
    HOME SEE IT FOR YOURSELF SECTION
    ========================================================================== */
 .home-see-it {

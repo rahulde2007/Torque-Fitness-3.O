@@ -1109,4 +1109,48 @@
   };
 
   initSeeItArrows();
+
+  /* ========================================================================
+     10. HOME REVIEW SLIDER AUTO-ADVANCE (MATCHING BEFIT 7.5S INTERVAL)
+     ======================================================================== */
+  const reviewTrack = document.getElementById('home-review-track');
+  if (reviewTrack) {
+    const reviewReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reviewTimer = null;
+
+    const advanceReviewSlider = () => {
+      const maxScroll = Math.max(0, reviewTrack.scrollWidth - reviewTrack.clientWidth);
+      if (maxScroll <= 2) return;
+      const firstSlide = reviewTrack.querySelector('.home-review-slide');
+      const styles = window.getComputedStyle(reviewTrack);
+      const gap = Number.parseFloat(styles.columnGap || styles.gap) || 20;
+      const step = firstSlide ? firstSlide.getBoundingClientRect().width + gap : 300;
+      const nextLeft = reviewTrack.scrollLeft >= maxScroll - 4 ? 0 : Math.min(maxScroll, reviewTrack.scrollLeft + step);
+      reviewTrack.scrollTo({
+        left: nextLeft,
+        behavior: reviewReducedMotion.matches ? 'auto' : 'smooth',
+      });
+    };
+
+    const startReviewAutoplay = () => {
+      if (reviewTimer !== null || reviewReducedMotion.matches) return;
+      reviewTimer = window.setInterval(advanceReviewSlider, 7500);
+    };
+
+    const stopReviewAutoplay = () => {
+      if (reviewTimer !== null) {
+        window.clearInterval(reviewTimer);
+        reviewTimer = null;
+      }
+    };
+
+    reviewTrack.addEventListener('mouseenter', stopReviewAutoplay);
+    reviewTrack.addEventListener('mouseleave', startReviewAutoplay);
+    reviewTrack.addEventListener('focusin', stopReviewAutoplay);
+    reviewTrack.addEventListener('focusout', startReviewAutoplay);
+    reviewTrack.addEventListener('touchstart', stopReviewAutoplay, { passive: true });
+    reviewTrack.addEventListener('touchend', startReviewAutoplay, { passive: true });
+
+    startReviewAutoplay();
+  }
 })();
