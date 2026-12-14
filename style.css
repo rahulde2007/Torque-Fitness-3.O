@@ -231,76 +231,76 @@ section[id] {
   top: var(--space-4);
 }
 
-/* Reusable Button */
+/* Reusable Button (Standardized to READ MORE design) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  padding: 10px 30px 10px 28px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
+  color: var(--color-white);
   font-family: var(--font-body);
-  font-size: var(--text-btn);
+  font-size: 17px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--tracking-btn);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  text-decoration: none;
   white-space: nowrap;
-  border-radius: var(--radius-sm);
-  border: var(--border-medium) solid transparent;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    transform var(--transition-fast);
+  cursor: pointer;
+  transition: transform 0.2s linear;
   -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: scale(1.06);
+}
+
+.btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn--sm {
   min-height: var(--btn-height-sm);
-  padding-inline: var(--space-4);
-  font-size: var(--text-sm);
+  padding: 8px 24px 8px 22px;
+  font-size: 14px;
 }
 
 .btn--md {
   min-height: var(--btn-height-md);
-  padding-inline: var(--space-6);
+  padding: 10px 28px 10px 26px;
+  font-size: 16px;
 }
 
 .btn--lg {
   min-height: var(--btn-height-lg);
-  padding-inline: var(--space-8);
+  padding: 10px 30px 10px 28px;
+  font-size: 17px;
 }
 
 .btn--full {
   width: 100%;
 }
 
-.btn--primary {
-  background-color: var(--color-orange-primary);
-  border-color: var(--color-orange-primary);
-  color: var(--color-white);
+.btn--full:hover,
+.btn--full:focus-visible {
+  transform: scale(1.03);
 }
 
-.btn--primary:hover {
-  background-color: var(--color-orange-hover);
-  border-color: var(--color-orange-hover);
-}
-
-.btn--primary:active {
-  background-color: var(--color-orange-active);
-  border-color: var(--color-orange-active);
-  transform: translateY(1px);
-}
-
+.btn--primary,
 .btn--outline-inverse {
-  background-color: transparent;
-  border-color: var(--color-border-dark-strong);
+  background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
   color: var(--color-white);
-}
-
-.btn--outline-inverse:hover {
-  background-color: var(--color-white);
-  border-color: var(--color-white);
-  color: var(--color-navy-primary);
 }
 
 /* Shared Eyebrow Pattern */
@@ -1054,15 +1054,23 @@ section[id] {
 }
 
 .hero-trial-btn {
-  background-color: rgba(11, 27, 53, 0.72);
-  border-color: var(--color-white);
+  background: rgba(11, 27, 53, 0.72);
+  border: var(--border-medium) solid var(--color-white);
+  border-radius: var(--radius-sm);
+  color: var(--color-white);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .hero-trial-btn:hover,
 .hero-trial-btn:focus-visible {
-  background-color: var(--color-white);
+  background: var(--color-white);
   border-color: var(--color-white);
   color: var(--color-navy-primary);
+  transform: none;
 }
 
 .hero-direct-contact {
@@ -3047,30 +3055,34 @@ section[id] {
   justify-content: center;
   width: 100%;
   min-height: 44px;
-  padding-inline: var(--space-5);
-  border-radius: 9999px;
-  background-color: var(--color-navy-primary);
-  border: var(--border-medium) solid var(--color-navy-primary);
+  padding: 10px 30px 10px 28px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
   color: var(--color-white);
-  font-size: 0.8125rem;
+  font-family: var(--font-body);
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition:
-    background-color var(--transition-fast),
-    border-color var(--transition-fast);
+  text-decoration: none;
+  transition: transform 0.2s linear;
 }
 
 .plan-card:hover .plan-cta-pill,
-.plan-card:focus-within .plan-cta-pill {
-  background-color: var(--color-orange-primary);
-  border-color: var(--color-orange-primary);
+.plan-card:focus-within .plan-cta-pill,
+.plan-cta-pill:hover,
+.plan-cta-pill:focus-visible {
+  transform: scale(1.03);
 }
 
-.plan-card:hover .plan-cta-pill:hover,
-.plan-card:focus-within .plan-cta-pill:hover {
-  background-color: var(--color-orange-hover);
-  border-color: var(--color-orange-hover);
+.plan-cta-pill:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.plan-cta-pill:active {
+  transform: scale(0.98);
 }
 
 @media (min-width: 640px) {
@@ -3502,28 +3514,27 @@ section[id] {
 .contact-submit-btn {
   width: 100%;
   margin-top: 0.25rem;
-  padding: 0.85rem 1.25rem;
+  padding: 10px 30px 10px 28px;
   border: 0;
-  border-radius: 8px;
-  background-color: var(--color-orange-primary);
+  border-radius: 0;
+  background: linear-gradient(130deg, var(--color-orange-primary) 93%, transparent 90%);
   color: var(--color-white);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    transform var(--transition-fast);
+  transition: transform 0.2s linear;
 }
 
-.contact-submit-btn:hover {
-  background-color: var(--color-orange-hover);
+.contact-submit-btn:hover:not(:disabled),
+.contact-submit-btn:focus-visible:not(:disabled) {
+  transform: scale(1.03);
 }
 
-.contact-submit-btn:active {
-  background-color: var(--color-orange-active);
-  transform: translateY(1px);
+.contact-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .contact-submit-btn:focus-visible {
@@ -4171,6 +4182,15 @@ section[id] {
   transform: scale(1.06);
 }
 
+.home-about-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.home-about-btn:active {
+  transform: scale(0.98);
+}
+
 @media (max-width: 991px) {
   .home-about {
     padding: 32px 24px;
@@ -4375,6 +4395,15 @@ section[id] {
 .home-features-btn:hover,
 .home-features-btn:focus-visible {
   transform: scale(1.1);
+}
+
+.home-features-btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.home-features-btn:active {
+  transform: scale(0.98);
 }
 
 @media (max-width: 991px) {
