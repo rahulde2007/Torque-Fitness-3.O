@@ -4250,6 +4250,236 @@ section[id] {
 }
 
 /* ==========================================================================
+   HOME FEATURES SECTION (1:1 BEFIT Reference Layout)
+   ========================================================================== */
+.home-features {
+  background-color: #061021;
+  color: #ffffff;
+  padding: 50px 9%;
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.home-features-heading {
+  text-align: center;
+  margin: 0 0 30px;
+  position: relative;
+}
+
+.home-features-heading::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 1px;
+  width: 100%;
+  background: #aaa;
+  z-index: -1;
+}
+
+.home-features-heading span {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e84b12;
+  background: #061021;
+  padding: 5px 15px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+
+.home-features-box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 0;
+}
+
+.home-features-box {
+  background: #000000;
+}
+
+.home-features-box.second {
+  display: flex;
+  flex-flow: column-reverse;
+}
+
+.home-features-image {
+  height: 300px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.home-features-image img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.2s linear;
+}
+
+.home-features-box:hover .home-features-image img {
+  transform: scale(1.1);
+}
+
+.home-features-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.home-features-content img {
+  display: inline-block;
+  width: auto;
+  height: 90px;
+  margin-bottom: 10px;
+  filter: brightness(0) invert(1);
+}
+
+.home-features-content h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #e84b12;
+}
+
+.home-features-content p {
+  margin: 0;
+  line-height: 2;
+  font-size: 15px;
+  color: #ffffff;
+  padding: 10px 0;
+}
+
+.home-features-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 30px 10px 28px;
+  background: linear-gradient(130deg, #e84b12 93%, transparent 90%);
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: transform 0.2s linear;
+}
+
+.home-features-btn:hover,
+.home-features-btn:focus-visible {
+  transform: scale(1.1);
+}
+
+@media (max-width: 991px) {
+  .home-features {
+    padding: 26.4px 17.6px;
+  }
+
+  .home-features-heading {
+    margin-bottom: 26.4px;
+  }
+
+  .home-features-heading span {
+    font-size: 26.4px;
+    padding: 4.4px 13.2px;
+    border-radius: 4.4px;
+  }
+
+  .home-features-box-container {
+    grid-template-columns: repeat(auto-fit, minmax(281.6px, 1fr));
+  }
+
+  .home-features-image {
+    height: 264px;
+  }
+
+  .home-features-content {
+    padding: 17.6px;
+  }
+
+  .home-features-content img {
+    height: 79.2px;
+    margin-bottom: 8.8px;
+  }
+
+  .home-features-content h3 {
+    font-size: 17.6px;
+  }
+
+  .home-features-content p {
+    font-size: 13.2px;
+    padding: 8.8px 0;
+  }
+
+  .home-features-btn {
+    margin-top: 8.8px;
+    padding: 8.8px 26.4px 8.8px 24.64px;
+    font-size: 14.96px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-features-box.second {
+    flex-flow: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .home-features {
+    padding: 24px 16px;
+  }
+
+  .home-features-heading {
+    margin-bottom: 24px;
+  }
+
+  .home-features-heading span {
+    font-size: 24px;
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .home-features-box-container {
+    grid-template-columns: repeat(auto-fit, minmax(256px, 1fr));
+  }
+
+  .home-features-image {
+    height: 240px;
+  }
+
+  .home-features-content {
+    padding: 16px;
+  }
+
+  .home-features-content img {
+    height: 72px;
+    margin-bottom: 8px;
+  }
+
+  .home-features-content h3 {
+    font-size: 16px;
+  }
+
+  .home-features-content p {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+
+  .home-features-btn {
+    margin-top: 8px;
+    padding: 8px 24px 8px 22.4px;
+    font-size: 13.6px;
+  }
+}
+
+/* ==========================================================================
    REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
