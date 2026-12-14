@@ -1153,4 +1153,50 @@
 
     startReviewAutoplay();
   }
+
+  /* ========================================================================
+     11. HOME FAQ ACCORDION
+     ======================================================================== */
+  const faqTriggers = Array.from(document.querySelectorAll('#home-faq .home-faq-trigger'));
+  if (faqTriggers.length > 0) {
+    const faqReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const closeTimers = new WeakMap();
+
+    faqTriggers.forEach((trigger) => {
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+
+      trigger.addEventListener('click', () => {
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        const nextExpanded = !isExpanded;
+        const pendingTimer = closeTimers.get(panel);
+        if (pendingTimer !== undefined) {
+          window.clearTimeout(pendingTimer);
+          closeTimers.delete(panel);
+        }
+
+        trigger.setAttribute('aria-expanded', String(nextExpanded));
+
+        if (nextExpanded) {
+          panel.hidden = false;
+          void panel.offsetHeight;
+          panel.classList.add('is-open');
+        } else {
+          panel.classList.remove('is-open');
+          if (faqReducedMotion.matches) {
+            panel.hidden = true;
+          } else {
+            const timer = window.setTimeout(() => {
+              closeTimers.delete(panel);
+              if (trigger.getAttribute('aria-expanded') !== 'true') {
+                panel.hidden = true;
+              }
+            }, 260);
+            closeTimers.set(panel, timer);
+          }
+        }
+      });
+    });
+  }
 })();
