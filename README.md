@@ -54,7 +54,6 @@ Torque Fitness 3.0/
 ├── index.html       # Single-entry static HTML with 6 hash-routed views
 ├── style.css        # Complete design system, section styles, and responsive rules
 ├── script.js        # Vanilla JS routing, animations, carousel, video, and form logic
-├── .gitignore       # Ignores OS and Vercel metadata files
 └── README.md        # Project documentation
 ```
 
